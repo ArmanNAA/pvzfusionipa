@@ -6,7 +6,10 @@ using UnityEngine.UI;
 
 public sealed class EnglishRuntimeTranslator : MonoBehaviour
 {
-    private const float ScanIntervalSeconds = 0.25f;
+    // Text and sprites are scanned on alternating ticks, so each is checked every 0.25s
+    // but the cost is split across two frames instead of landing on one.
+    private const float TickIntervalSeconds = 0.125f;
+    private const int MaxTrackedComponents = 20000;
 
     private static EnglishRuntimeTranslator instance;
 
@@ -16,7 +19,12 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
     private readonly Dictionary<int, int> lastSpriteByComponent = new Dictionary<int, int>();
     private readonly HashSet<int> createdSpriteIds = new HashSet<int>();
     private readonly Dictionary<int, Sprite> spriteCache = new Dictionary<int, Sprite>();
-    private float nextScanTime;
+    // Texture instance id -> whether the English pack has a texture with that name. Lets gameplay
+    // sprites (plants, zombies, bullets, which never have replacements) be rejected without
+    // allocating texture.name strings.
+    private readonly Dictionary<int, bool> textureHasReplacement = new Dictionary<int, bool>();
+    private float nextTickTime;
+    private bool spritePassNext;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -51,12 +59,24 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
 
     private void Update()
     {
-        if (Time.unscaledTime < nextScanTime)
+        if (!EnglishLocalizationManager.Enabled || Time.unscaledTime < nextTickTime)
         {
             return;
         }
-        nextScanTime = Time.unscaledTime + ScanIntervalSeconds;
-        TranslateActiveObjects();
+        nextTickTime = Time.unscaledTime + TickIntervalSeconds;
+
+        if (lastTextById.Count > MaxTrackedComponents) lastTextById.Clear();
+        if (lastSpriteByComponent.Count > MaxTrackedComponents) lastSpriteByComponent.Clear();
+
+        if (spritePassNext)
+        {
+            TranslateSprites();
+        }
+        else
+        {
+            TranslateTexts();
+        }
+        spritePassNext = !spritePassNext;
     }
 
     private void TranslateActiveObjects()
@@ -65,9 +85,14 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
         {
             return;
         }
+        TranslateTexts();
+        TranslateSprites();
+    }
 
+    private void TranslateTexts()
+    {
         // 1. Translate all active TextMeshPro components (both UGUI and World-Space)
-        TMP_Text[] tmpTexts = FindObjectsOfType<TMP_Text>(false);
+        TMP_Text[] tmpTexts = FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         for (int i = 0; i < tmpTexts.Length; i++)
         {
             TMP_Text t = tmpTexts[i];
@@ -95,7 +120,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
         }
 
         // 2. Translate all active legacy UGUI Text components
-        Text[] legacyTexts = FindObjectsOfType<Text>(false);
+        Text[] legacyTexts = FindObjectsByType<Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         for (int i = 0; i < legacyTexts.Length; i++)
         {
             Text t = legacyTexts[i];
@@ -122,8 +147,12 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
             lastTextById[id] = current;
         }
 
+    }
+
+    private void TranslateSprites()
+    {
         // 3. Swap matching UI Image textures
-        Image[] images = FindObjectsOfType<Image>(false);
+        Image[] images = FindObjectsByType<Image>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         for (int i = 0; i < images.Length; i++)
         {
             Image img = images[i];
@@ -136,7 +165,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
         }
 
         // 4. Swap matching SpriteRenderer textures (e.g., Main Menu / Ready-Set-Plant / HugeWave)
-        SpriteRenderer[] renderers = FindObjectsOfType<SpriteRenderer>(false);
+        SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         for (int i = 0; i < renderers.Length; i++)
         {
             SpriteRenderer sr = renderers[i];
@@ -157,6 +186,12 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
             return null;
         }
         if (createdSpriteIds.Contains(spriteId))
+        {
+            lastSpriteByComponent[componentId] = spriteId;
+            return null;
+        }
+
+        if (!MayHaveReplacement(current))
         {
             lastSpriteByComponent[componentId] = spriteId;
             return null;
@@ -242,6 +277,19 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
         spriteCache[originalId] = created;
         createdSpriteIds.Add(created.GetInstanceID());
         return created;
+    }
+
+    private bool MayHaveReplacement(Sprite sprite)
+    {
+        Texture2D tex = sprite.texture;
+        int texId = tex.GetInstanceID();
+        if (!textureHasReplacement.TryGetValue(texId, out bool has))
+        {
+            has = EnglishLocalizationManager.TryGetTexture(tex.name, out _);
+            textureHasReplacement[texId] = has;
+        }
+        // A whole-texture sprite can also match by sprite name (handled in TryBuildReplacementSprite).
+        return has || CoversWholeTexture(sprite);
     }
 
     private static bool CoversWholeTexture(Sprite sprite)
