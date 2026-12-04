@@ -4,29 +4,29 @@ on:
   workflow_dispatch:
     inputs:
       bundle_id:
-        description: "iOS Bundle Identifier (e.g. com.yourname.pvzfusion)"
+        description: "iOS Bundle Identifier (no spaces, e.g. com.yourname.pvzfusion)"
         required: false
         default: "com.pvzfusion.en.ios"
-      product_name:
-        description: "App Display Name on iOS Home Screen"
-        required: false
-        default: "PvZ Fusion EN"
 
 jobs:
   export-xcode:
     name: Export iOS Xcode Project (Unity 2022.3.62f1)
     runs-on: ubuntu-latest
     steps:
-      - name: Free disk space and add 8 GB swap (prevents IL2CPP OOM exit 137)
+      - name: Free disk space and add 8 GB swap
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/.ghcup
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+                      /opt/hostedtoolcache /usr/local/share/boost /usr/share/swift \
+                      /usr/lib/jvm /usr/local/share/powershell /usr/local/share/chromium || true
+          sudo docker image prune -af || true
           sudo swapoff -a || true
+          sudo rm -f /mnt/swapfile /swapfile || true
           sudo fallocate -l 8G /swapfile
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
           free -h
-          df -h
+          df -h /
 
       - name: Checkout repository (with Git LFS)
         uses: actions/checkout@v4
@@ -34,8 +34,7 @@ jobs:
           lfs: true
 
       - name: Verify CoreML LFS weights
-        run: |
-          ls -lh Assets/StreamingAssets/MaLiang/ViT_B32_Visual.mlmodelc/weights/weight.bin
+        run: ls -lh Assets/StreamingAssets/MaLiang/ViT_B32_Visual.mlmodelc/weights/weight.bin
 
       - name: Restore Unity Library cache
         id: cache-library
@@ -46,20 +45,28 @@ jobs:
           restore-keys: |
             Library-iOS-
 
+      # game-ci only forwards its own env vars into Docker, so the export goes to
+      # BUILD_PATH (build/iOS) and the bundle id is passed as a command-line arg.
       - name: Export iOS Xcode project via Unity
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          PORT41_IOS_BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.pvzfusion.en.ios' }}
-          PORT41_IOS_PRODUCT_NAME: ${{ github.event.inputs.product_name || 'PvZ Fusion EN' }}
-          PORT41_IOS_EXPORT_PATH: /github/workspace/XcodeExport
         with:
           unityVersion: 2022.3.62f1
           targetPlatform: iOS
           buildMethod: IOSPortBuilder.PerformIOSBuild
-          customParameters: -nographics
+          dockerMemoryLimit: 15g
+          customParameters: -nographics -port41BundleId ${{ github.event.inputs.bundle_id || 'com.pvzfusion.en.ios' }}
+
+      - name: Reclaim swap and Docker image space
+        if: always()
+        run: |
+          sudo swapoff /swapfile || true
+          sudo rm -f /swapfile || true
+          sudo docker image prune -af || true
+          df -h /
 
       - name: Save Unity Library cache (even on failure)
         if: always() && steps.cache-library.outputs.cache-hit != 'true'
@@ -68,12 +75,16 @@ jobs:
           path: Library
           key: ${{ steps.cache-library.outputs.cache-primary-key }}
 
-      - name: Reclaim swap space and package Xcode export for macOS job
+      - name: Package Xcode export for macOS job
         run: |
-          sudo swapoff /swapfile || true
-          sudo rm -f /swapfile
-          ls -la XcodeExport
-          sudo tar -cf XcodeExport.tar -C XcodeExport .
+          if [ ! -d build/iOS/Unity-iPhone.xcodeproj ]; then
+            echo "::error::Xcode project not found at build/iOS/Unity-iPhone.xcodeproj"
+            ls -la build || true
+            ls -la build/iOS || true
+            exit 1
+          fi
+          sudo tar -cf XcodeExport.tar -C build/iOS .
+          sudo rm -rf build/iOS
           ls -lh XcodeExport.tar
 
       - name: Upload Xcode export artifact
@@ -88,6 +99,11 @@ jobs:
     needs: export-xcode
     runs-on: macos-15
     steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf "$ANDROID_HOME" ~/Library/Android /usr/local/share/dotnet ~/.dotnet || true
+          df -h /
+
       - name: Download Xcode export artifact
         uses: actions/download-artifact@v4
         with:
@@ -98,28 +114,42 @@ jobs:
           mkdir -p XcodeExport
           tar -xf XcodeExport.tar -C XcodeExport
           rm -f XcodeExport.tar
+          # Exported on Linux: make sure Unity's macOS build tools/scripts are executable
+          find XcodeExport -type f \( -name "*.sh" -o -name "MapFileParser" -o -name "il2cpp" -o -name "bee_backend" \) -exec chmod +x {} + || true
+          if [ -d XcodeExport/Il2CppOutputProject/IL2CPP/build/deploy ]; then
+            chmod -R +x XcodeExport/Il2CppOutputProject/IL2CPP/build/deploy || true
+          fi
+          xcodebuild -version
           ls -la XcodeExport
+          df -h /
 
       - name: Build unsigned Unity-iPhone.app with xcodebuild
         working-directory: XcodeExport
         run: |
+          set -o pipefail
           xcodebuild \
             -project Unity-iPhone.xcodeproj \
             -scheme Unity-iPhone \
             -configuration ReleaseForRunning \
             -sdk iphoneos \
+            -destination "generic/platform=iOS" \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            AD_HOC_CODE_SIGNING_ALLOWED=YES \
             ENABLE_USER_SCRIPT_SANDBOXING=NO \
+            -quiet \
             build
 
       - name: Package unsigned .ipa
         working-directory: XcodeExport
         run: |
-          APP_PATH=$(find build/Build/Products -maxdepth 3 -name "*.app" | head -n 1)
+          APP_PATH=$(find build/Build/Products -maxdepth 3 -name "*.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "::error::No .app bundle found"
+            find build/Build/Products -maxdepth 3 || true
+            exit 1
+          fi
           echo "Found app bundle: $APP_PATH"
           mkdir -p ipa_stage/Payload
           cp -R "$APP_PATH" ipa_stage/Payload/

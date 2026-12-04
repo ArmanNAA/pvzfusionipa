@@ -22,11 +22,21 @@ public static class IOSPortBuilder
 
             EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS);
 
-            string outPath = Environment.GetEnvironmentVariable("PORT41_IOS_EXPORT_PATH");
+            string outPath = GetSetting("PORT41_IOS_EXPORT_PATH", "-port41ExportPath");
+            if (string.IsNullOrWhiteSpace(outPath))
+            {
+                // game-ci/unity-builder only forwards its own env vars into Docker (e.g. BUILD_PATH=build/iOS).
+                string ciBuildPath = Environment.GetEnvironmentVariable("BUILD_PATH");
+                if (!string.IsNullOrWhiteSpace(ciBuildPath))
+                {
+                    outPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ciBuildPath));
+                }
+            }
             if (string.IsNullOrWhiteSpace(outPath))
             {
                 outPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "XcodeExport_Evolution"));
             }
+            Debug.Log($"[IOSPortBuilder] Exporting Xcode project to: {outPath}");
             BuildOptions buildOptions = Environment.GetEnvironmentVariable("PORT41_CLEAN_IOS_EXPORT") == "1"
                 ? BuildOptions.CleanBuildCache | BuildOptions.DetailedBuildReport
                 : BuildOptions.None;
@@ -50,6 +60,24 @@ public static class IOSPortBuilder
             Debug.LogError($"[IOSPortBuilder] Fatal exception: {ex}");
             EditorApplication.Exit(1);
         }
+    }
+
+    private static string GetSetting(string envName, string argName)
+    {
+        string value = Environment.GetEnvironmentVariable(envName);
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            return value;
+        }
+        string[] args = Environment.GetCommandLineArgs();
+        for (int i = 0; i < args.Length - 1; i++)
+        {
+            if (string.Equals(args[i], argName, StringComparison.OrdinalIgnoreCase))
+            {
+                return args[i + 1];
+            }
+        }
+        return null;
     }
 
     internal const string ProMotionPlistKey = "CADisableMinimumFrameDurationOnPhone";
@@ -262,7 +290,7 @@ public static class IOSPortBuilder
 
     private static void ConfigureIOSPlayerSettings()
     {
-        string bundleId = Environment.GetEnvironmentVariable("PORT41_IOS_BUNDLE_ID");
+        string bundleId = GetSetting("PORT41_IOS_BUNDLE_ID", "-port41BundleId");
         if (string.IsNullOrWhiteSpace(bundleId))
         {
             bundleId = PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.iOS);
