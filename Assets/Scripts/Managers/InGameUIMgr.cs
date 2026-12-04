@@ -151,7 +151,7 @@ public class InGameUIMgr : MonoBehaviour
 		if (SlowTrigger != null)
 		{
 			foreach (var label in SlowTrigger.GetComponentsInChildren<TextMeshProUGUI>(true))
-				if (label != null && label.text.Contains("时停")) label.text = "时停";
+				if (label != null && (EnglishRuntimeTranslator.SourceText(label) ?? "").Contains("时停")) label.text = "时停";
 		}
 		if (Bottom != null)
 		{

@@ -128,7 +128,7 @@ public class InGameUI_IZ : BaseMenu
         {
             if (tool == null) continue;
             foreach (var label in tool.GetComponentsInChildren<TMPro.TMP_Text>(true))
-                if (label != null && label.text.Contains("快捷键")) label.gameObject.SetActive(false);
+                if (label != null && (EnglishRuntimeTranslator.SourceText(label) ?? "").Contains("快捷键")) label.gameObject.SetActive(false);
         }
         if (wheel != null) wheel.SetActive(false);
         if (!buttonsBound && zombieCardButton != null)

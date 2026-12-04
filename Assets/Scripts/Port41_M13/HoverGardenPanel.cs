@@ -170,12 +170,15 @@ public override void OnHide()
         if (Application.isMobilePlatform)
         {
             if (HelpText != null && HelpText.text != null)
-                HelpText.text = HelpText.text
+                HelpText.text = (EnglishRuntimeTranslator.SourceText(HelpText) ?? HelpText.text)
                     .Replace("鼠标停在向日葵上产阳光，停在育种葵上生产植物，停在上方种子卡上加快冷却。", "向日葵、育种葵和种子卡分别显示产出或冷却进度。")
                     .Replace("右键植物查看详情。", "");
             foreach (var hint in GetComponentsInChildren<TMP_Text>(true))
-                if (hint.text != null && hint.text.Contains("鼠标悬浮效率"))
-                    hint.text = hint.text.Replace("鼠标悬浮效率", "悬停效率");
+            {
+                string source = EnglishRuntimeTranslator.SourceText(hint);
+                if (source != null && source.Contains("鼠标悬浮效率"))
+                    hint.text = source.Replace("鼠标悬浮效率", "悬停效率");
+            }
         }
         foreach (var button in CloseButtons ?? Array.Empty<TheButton>())
             BindButton(button, PopMenu);

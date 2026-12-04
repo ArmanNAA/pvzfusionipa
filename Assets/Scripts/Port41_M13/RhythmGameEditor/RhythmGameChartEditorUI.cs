@@ -116,7 +116,7 @@ namespace RhythmGameEditor
             if (Application.isMobilePlatform)
             {
                 foreach (var hint in GetComponentsInChildren<TMP_Text>(true))
-                    if (hint.text != null && hint.text.Contains("操作指南") && hint.text.Contains("Delete/Backspace"))
+                    if (EnglishRuntimeTranslator.SourceText(hint) is string source && source.Contains("操作指南") && source.Contains("Delete/Backspace"))
                         hint.text = "录制中点按轨道录入音符；双击空白轨道添加，双击音符删除单条；使用滑块和滚动条查看谱面。";
             }
             UpdateUI();

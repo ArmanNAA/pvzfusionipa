@@ -250,8 +250,11 @@ public class HoverGardenInterface : BaseMenu
         if (Application.isMobilePlatform || IOSDisplayAdapter.UsesLetterbox)
         {
             foreach (var hint in GetComponentsInChildren<TMP_Text>(true))
-                if (hint.text != null && hint.text.Contains("鼠标悬停使植物工作"))
-                    hint.text = hint.text.Replace("鼠标悬停使植物工作", "选择底栏植物或道具后，轻点草坪格子放置");
+            {
+                string source = EnglishRuntimeTranslator.SourceText(hint);
+                if (source != null && source.Contains("鼠标悬停使植物工作"))
+                    hint.text = source.Replace("鼠标悬停使植物工作", "选择底栏植物或道具后，轻点草坪格子放置");
+            }
         }
     }
     private void AlignNativeTool(RectTransform tool, RectTransform slot)

@@ -124,7 +124,8 @@ public sealed class BoardViewportController : MonoBehaviour
         {
             foreach (var label in owner.GetComponentsInChildren<TextMeshPro>())
             {
-                if (label.text != "玩家A" && label.text != "玩家B") continue;
+                string source = EnglishRuntimeTranslator.SourceText(label);
+                if (source != "玩家A" && source != "玩家B") continue;
                 label.ForceMeshUpdate();
                 if (label.TryGetComponent<Renderer>(out var renderer))
                     area = Include(area, renderer.bounds);

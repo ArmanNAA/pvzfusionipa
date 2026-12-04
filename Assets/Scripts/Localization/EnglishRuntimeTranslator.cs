@@ -14,6 +14,8 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
     private static EnglishRuntimeTranslator instance;
 
     private readonly Dictionary<int, string> lastTextById = new Dictionary<int, string>();
+    // Component instance id -> the Chinese text it held before we translated it.
+    private readonly Dictionary<int, string> sourceTextById = new Dictionary<int, string>();
     // Component instance id -> instance id of the sprite we last inspected on it. Re-checked whenever
     // the game assigns a different sprite (hover highlights, menus built after the first scan, etc.).
     private readonly Dictionary<int, int> lastSpriteByComponent = new Dictionary<int, int>();
@@ -53,6 +55,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         lastTextById.Clear();
+        sourceTextById.Clear();
         lastSpriteByComponent.Clear();
         TranslateActiveObjects();
     }
@@ -65,7 +68,11 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
         }
         nextTickTime = Time.unscaledTime + TickIntervalSeconds;
 
-        if (lastTextById.Count > MaxTrackedComponents) lastTextById.Clear();
+        if (lastTextById.Count > MaxTrackedComponents)
+        {
+            lastTextById.Clear();
+            sourceTextById.Clear();
+        }
         if (lastSpriteByComponent.Count > MaxTrackedComponents) lastSpriteByComponent.Clear();
 
         if (spritePassNext)
@@ -77,6 +84,27 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
             TranslateTexts();
         }
         spritePassNext = !spritePassNext;
+    }
+
+    /// <summary>
+    /// The text a label held before it was translated (the game's original Chinese), or its
+    /// current text if it hasn't been translated. Game code that recognises labels by their
+    /// Chinese text should read this instead of <c>label.text</c>, so the check works whether
+    /// or not the translator has already run on that label.
+    /// </summary>
+    public static string SourceText(TMP_Text label)
+    {
+        if (label == null) return null;
+        string current = label.text;
+        if (instance == null) return current;
+        int id = label.GetInstanceID();
+        if (instance.sourceTextById.TryGetValue(id, out string source)
+            && instance.lastTextById.TryGetValue(id, out string translated)
+            && translated == current)
+        {
+            return source;
+        }
+        return current;
     }
 
     private void TranslateActiveObjects()
@@ -113,6 +141,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
                 {
                     t.text = translated;
                     lastTextById[id] = translated;
+                    sourceTextById[id] = current;
                     continue;
                 }
             }
@@ -141,6 +170,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
                 {
                     t.text = translated;
                     lastTextById[id] = translated;
+                    sourceTextById[id] = current;
                     continue;
                 }
             }

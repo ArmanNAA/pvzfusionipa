@@ -119,7 +119,7 @@ public class CustomMenu : BaseMenu
         if (Application.isMobilePlatform)
         {
             foreach (var hint in GetComponentsInChildren<TMP_Text>(true))
-                if (hint.text != null && hint.text.Contains("鼠标右键创建节点") && hint.text.Contains("滚轮缩放"))
+                if (EnglishRuntimeTranslator.SourceText(hint) is string source && source.Contains("鼠标右键创建节点") && source.Contains("滚轮缩放"))
                     hint.text = "点按编辑工具添加节点。拖动端口连线，双指平移或缩放画布。";
         }
     }
