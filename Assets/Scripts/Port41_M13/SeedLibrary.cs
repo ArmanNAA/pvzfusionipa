@@ -647,6 +647,7 @@ public void RemoveCardGroup(UIButton groupButton)
         {
             if (added.Add(id)) basics.Add((PlantType)id);
         }
+        PlantDataManager.UpdateUnlockStatus(); // unlocks can come from mini-games/Survival, not only Adventure
         return CreateNewTypeofCards(NormalCardGroup, basics, card => { ApplyBasicPlantLock(card); AttachDuplicateExtraCard(card); }, true, "普通植物");
     }
 

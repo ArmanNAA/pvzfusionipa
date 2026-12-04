@@ -90,9 +90,49 @@ public class PlantDataManager
         ApplyModify();
     }
 
+    // Unlock rules of the PC game (Lawnf.CheckIfPlantUnlock in PvZ Fusion 3.9, read from its compiled
+    // code). 0 = unlocked, 1 = locked until the listed level is cleared, 2 = no rule (always available
+    // in the seed picker; the Almanac then needs the plant to have been met on the lawn).
+    private static readonly HashSet<int> pcAlwaysUnlocked = new HashSet<int> { 0, 1, 33, 36, 37, 38, 39, 40, 233, 1247 };
+    private static readonly Dictionary<int, int> pcAdventureRule = new Dictionary<int, int>
+    {
+        { 2, 1 }, { 3, 2 }, { 4, 4 }, { 5, 5 }, { 6, 9 }, { 7, 10 }, { 8, 11 }, { 9, 13 }, { 10, 14 },
+        { 11, 15 }, { 12, 18 }, { 13, 19 }, { 14, 20 }, { 15, 21 }, { 16, 22 }, { 17, 23 }, { 18, 24 },
+        { 19, 27 }, { 20, 28 }, { 21, 29 }, { 22, 31 }, { 23, 32 }, { 24, 33 }, { 25, 34 }, { 26, 36 },
+        { 27, 37 }, { 28, 38 }, { 29, 39 }, { 30, 40 }, { 31, 41 }, { 32, 42 }, { 34, 45 }, { 35, 45 },
+        { 222, 45 }, { 223, 45 }, { 229, 45 }, { 235, 45 }, { 236, 45 }, { 237, 45 }, { 238, 45 },
+        { 239, 11 }, { 250, 16 }, { 254, 9 }, { 256, 6 }, { 1027, 8 }, { 1060, 25 }, { 1067, 35 },
+        { 1070, 17 }, { 1120, 43 },
+    };
+    private static readonly Dictionary<int, int[]> pcChallengeRule = new Dictionary<int, int[]>
+    {
+        { 220, new[] { 175 } }, { 227, new[] { 167 } }, { 241, new[] { 116 } }, { 243, new[] { 115 } },
+        { 244, new[] { 162 } }, { 245, new[] { 95, 93 } }, { 248, new[] { 65 } }, { 249, new[] { 40 } },
+        { 252, new[] { 62 } },
+    };
+
+    private static bool Cleared(bool[] levels, int index) => levels != null && index >= 0 && index < levels.Length && levels[index];
+
+    public static int PcUnlockRule(int id)
+    {
+        if (pcAlwaysUnlocked.Contains(id)) return 0;
+        if (pcAdventureRule.TryGetValue(id, out int adv)) return Cleared(GameAPP.advLevelCompleted, adv) ? 0 : 1;
+        if (pcChallengeRule.TryGetValue(id, out int[] clg))
+        {
+            foreach (int level in clg)
+                if (Cleared(GameAPP.clgLevelCompleted, level)) return 0;
+            return 1;
+        }
+        if (id == 253) return Cleared(GameAPP.gameLevelCompleted, 1) ? 0 : 1;
+        if (id == 242) return Cleared(GameAPP.survivalLevelCompleted, 8) ? 0 : 1;
+        return 2;
+    }
+
     private static bool CheckIfPlantUnlock(PlantType thePlantType)
     {
         int id = (int)thePlantType;
+        int pcRule = PcUnlockRule(id);
+        if (pcRule != 2) return pcRule == 0;
         if (id >= 0 && id < classicUnlockStages.Length)
         {
             int stage = classicUnlockStages[id];

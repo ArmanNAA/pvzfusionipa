@@ -230,6 +230,9 @@ public partial class CreatePlant : MonoBehaviour
 			}
 			if (glovePlant == null) adventure?.award?.FirstPlant(component);
 			EventManager.TriggerEvent(GameEvent.OnPlantCreate, component);
+			// As on PC: every plant put on the lawn (fusions included) is recorded as met, which is
+			// what reveals it in the Almanac.
+			if (component != null) GameAPP.config?.meetPlant_runTime?.Add((PlantType)component.thePlantType);
 			return gameObject;
 		}
 		GameObject gameObject3 = CheckMix(theColumn, theRow, theSeedType, glovePlant);
