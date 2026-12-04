@@ -484,12 +484,28 @@ public static class EnglishLocalizationManager
         {
             if (string.IsNullOrEmpty(kv.Key) || string.IsNullOrEmpty(kv.Value)) continue;
             levelTips[kv.Key] = kv.Value;
-            if (!firstLineIsTitle) continue;
-            string firstLine = kv.Value.Replace("\r\n", "\n").Split('\n')[0];
-            string title = AnyTagRegex.Replace(firstLine, string.Empty).Trim();
-            if (title.Length > 0 && !ContainsCjk(title))
+            if (firstLineIsTitle)
             {
-                levelTitles[kv.Key] = title;
+                string firstLine = kv.Value.Replace("\r\n", "\n").Split('\n')[0];
+                string title = AnyTagRegex.Replace(firstLine, string.Empty).Trim();
+                if (title.Length > 0 && !ContainsCjk(title))
+                {
+                    levelTitles[kv.Key] = title;
+                }
+            }
+            else if (kv.Key.StartsWith("level", StringComparison.Ordinal))
+            {
+                int dash = kv.Key.IndexOf('-');
+                if (dash > 5 && int.TryParse(kv.Key.Substring(5, dash - 5), out int plantId)
+                    && plantOverrides.TryGetValue(plantId, out AlmanacMgr.PlantInfo plantInfo)
+                    && !string.IsNullOrEmpty(plantInfo?.name))
+                {
+                    string title = AnyTagRegex.Replace(plantInfo.name, string.Empty).Trim();
+                    if (title.Length > 0 && !ContainsCjk(title))
+                    {
+                        levelTitles[kv.Key] = title;
+                    }
+                }
             }
         }
     }

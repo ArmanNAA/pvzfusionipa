@@ -34,6 +34,15 @@ public class Advanture_Btn : MonoBehaviour
 		originPosition = rectTransform.anchoredPosition;
 		image = GetComponent<Image>();
 		originSprite = image.sprite;
+		if (buttonNumber > 0 && (
+			(levelType == (int)LevelType.Advanture && !CheckAdv.CanEnter(buttonNumber))
+			|| (levelType == (int)LevelType.NewAdvanture && !CheckNewAdv.CanEnter(buttonNumber))
+			|| (levelType == (int)LevelType.StarAdvanture && !CheckAdv2.CanEnter(buttonNumber))))
+		{
+			var slotObj = base.name == "Window" && transform.parent != null ? transform.parent.gameObject : gameObject;
+			slotObj.SetActive(false);
+			return;
+		}
 		CheckTropy();
 	}
 
@@ -87,6 +96,9 @@ public class Advanture_Btn : MonoBehaviour
 			break;
 		default:
 			CursorChange.SetDefaultCursor();
+			if (levelType == (int)LevelType.Advanture && !CheckAdv.CanEnter(buttonNumber)) return;
+			if (levelType == (int)LevelType.NewAdvanture && !CheckNewAdv.CanEnter(buttonNumber)) return;
+			if (levelType == (int)LevelType.StarAdvanture && !CheckAdv2.CanEnter(buttonNumber)) return;
 			if (levelType == (int)LevelType.TowerLevel && !TowerWindowCheck.IsUnlocked(buttonNumber)) return;
 			var owner = GetComponentInParent<BaseMenu>();
 			UIMgr.EnterGame(levelType, buttonNumber, owner != null ? owner.gameObject : null);

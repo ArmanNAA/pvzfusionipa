@@ -44,13 +44,15 @@ public class CheckAdv2 : MonoBehaviour
     public CheckAdv2()
     {
     }
+
+    internal static bool CanEnter(int level) => level >= 1 && (level == 1 || GameAPP.developerMode
+        || (AdvantureConfig.data?.levelCompleted != null
+            && AdvantureConfig.data.levelCompleted.Contains((AdvantureLevel)(level - 1))));
+
     private void Start()
     {
-        if (transform.childCount > 1)
-        {
-            var child = transform.GetChild(1);
-            if (child != null)
-                child.gameObject.SetActive(true);
-        }
+        var button = GetComponentInChildren<Advanture_Btn>(true);
+        if (button != null && button.buttonNumber > 0)
+            gameObject.SetActive(CanEnter(button.buttonNumber));
     }
 }

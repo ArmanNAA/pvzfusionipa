@@ -13,6 +13,7 @@ public class OptionBtn : UIBtn, IPointerClickHandler, IPointerUpHandler
     public int optionType;
     private bool realReset;
     private float resetTime;
+    private float confirmReadyTime;
     private int lastActivationFrame = -1;
 
     public OptionBtn()
@@ -121,9 +122,12 @@ public class OptionBtn : UIBtn, IPointerClickHandler, IPointerUpHandler
         {
             realReset = true;
             resetTime = 2f;
+            confirmReadyTime = Time.unscaledTime + 0.35f;
             SetConfirmHintActive(true);
             return;
         }
+        if (Time.unscaledTime < confirmReadyTime)
+            return;
         realReset = false;
         resetTime = 0f;
         SetConfirmHintActive(false);

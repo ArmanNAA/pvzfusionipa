@@ -441,6 +441,8 @@ internal static class Round17MenuBindings
                 {
                     if (captured.levelType == (int)LevelType.Advanture && !CheckAdv.CanEnter(captured.buttonNumber)) return;
                     if (captured.levelType == (int)LevelType.NewAdvanture && !CheckNewAdv.CanEnter(captured.buttonNumber)) return;
+                    if (captured.levelType == (int)LevelType.StarAdvanture && !CheckAdv2.CanEnter(captured.buttonNumber)) return;
+                    if (captured.levelType == (int)LevelType.TowerLevel && !TowerWindowCheck.IsUnlocked(captured.buttonNumber)) return;
                     UIMgr.EnterGame(captured.levelType, captured.buttonNumber, menu.gameObject);
                 }
                 else if (captured.levelCtrl != null && captured.levelCtrl.transform.childCount > 0)
@@ -450,6 +452,17 @@ internal static class Round17MenuBindings
                 }
             });
             if (button != null && captured.highLightSprite != null) button.highLightSprite = captured.highLightSprite;
+            if (captured.buttonNumber > 0 && (
+                (captured.levelType == (int)LevelType.Advanture && !CheckAdv.CanEnter(captured.buttonNumber))
+                || (captured.levelType == (int)LevelType.NewAdvanture && !CheckNewAdv.CanEnter(captured.buttonNumber))
+                || (captured.levelType == (int)LevelType.StarAdvanture && !CheckAdv2.CanEnter(captured.buttonNumber))))
+            {
+                var slotObj = captured.name == "Window" && captured.transform.parent != null
+                    ? captured.transform.parent.gameObject
+                    : captured.gameObject;
+                slotObj.SetActive(false);
+                continue;
+            }
             if (captured.buttonNumber <= 0 || captured.transform.childCount < 2) continue;
             var trophyChild = captured.transform.GetChild(1);
             if (trophyChild != null && trophyChild.GetComponent<TMPro.TextMeshProUGUI>() == null)

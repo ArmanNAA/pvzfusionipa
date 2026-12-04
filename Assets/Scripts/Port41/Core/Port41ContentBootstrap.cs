@@ -563,7 +563,6 @@ public static class Port41ContentBootstrap
                 GameAPP.prePlantPrefab.RegisterPath(id, entry.previewResPath);
                 existingPre.Add(id);
             }
-            GameAPP.unlockMixPlant[id] = true;
             if (entry.isWater && extraWaterIds != null && !extraWaterIds.Contains(id))
             {
                 extraWaterIds.Add(id);

@@ -426,8 +426,15 @@ public Transform LateCreateCardPage(string name)
     private void OnCreateUltimateCard(CardUI card)
     {
         if (card == null) return;
-        bool unlocked = GameAPP.developerMode || UIMgr.UsesEasyTravel(board) || EvolutionCardIndex.IsUnlocked(card.theSeedType);
+        bool unlocked = GameAPP.developerMode
+            || CreatePlant.Instance == null
+            || !CreatePlant.Instance.LimTravelWithMessage(card.theSeedType, false);
         card.disabled = !unlocked;
+        if (!unlocked)
+        {
+            card.SetLibraryUnlockCheck(_ => false);
+            ApplyLockedSlotVisual(card);
+        }
     }
 public void OnStartGame()
     {
@@ -623,7 +630,7 @@ public void RemoveCardGroup(UIButton groupButton)
         {
             list.Add((PlantType)300);
         }
-        return CreateNewTypeofCards(ColorCardGroup, list, AttachDuplicateExtraCard, true, "彩卡植物");
+        return CreateNewTypeofCards(ColorCardGroup, list, card => { ApplyBasicPlantLock(card); AttachDuplicateExtraCard(card); }, true, "彩卡植物");
     }
 
     public UniTask SetNormalCards()
@@ -664,6 +671,11 @@ public void RemoveCardGroup(UIButton groupButton)
         card.SetLibraryUnlockCheck(PlantDataManager.IsUnlocked);
         if (card.CanSelectFromLibrary) return;
 
+        ApplyLockedSlotVisual(card);
+    }
+
+    private static void ApplyLockedSlotVisual(CardUI card)
+    {
         GameObject slot = card.parent != null ? card.parent : card.gameObject;
         foreach (var img in slot.GetComponentsInChildren<Image>(true))
             img.color = LockedCardTint;
@@ -795,9 +807,7 @@ public void RemoveCardGroup(UIButton groupButton)
         {
             if (board != null && board.boardTag.allCards || GameAPP.developerMode)
                 SetAllCards().Forget();
-            bool hasUlti = GameAPP.developerMode || UIMgr.UsesEasyTravel(board)
-                || (board != null && (board.boardTag.enableAllTravelPlant || board.boardTag.enableTravelPlant))
-                || EvolutionCardIndex.GetRegisteredIds().Any(id => EvolutionCardIndex.IsAdvanced(id) && EvolutionCardIndex.IsUnlocked(id));
+            bool hasUlti = GameAPP.developerMode || UIMgr.UsesEasyTravel(board);
             if (hasUlti && (board == null || (!board.boardTag.isTowerDefence && !board.boardTag.isExchange)))
                 SetUltimateCards();
         }

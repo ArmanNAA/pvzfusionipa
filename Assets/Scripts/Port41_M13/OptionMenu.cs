@@ -67,6 +67,9 @@ public class OptionMenu : BaseMenu
     public Toggle disableScreenShake;
     public Toggle damagePop;
 
+    private readonly List<GameObject> cheatButtons = new List<GameObject>();
+    private bool cheatButtonsVisible;
+
     public override void OnExit()
     {
         if (SaveInfo.Instance?.TrySavePlayerData() == false)
@@ -125,6 +128,88 @@ public class OptionMenu : BaseMenu
         Bind(showBulletDamage, config.showBulletDamage, value => config.showBulletDamage = value);
         Bind(disableScreenShake, config.disableScreenShake, value => config.disableScreenShake = value);
         Bind(damagePop, config.damagePop, value => config.damagePop = value);
+        CollectCheatButtons();
+        SetCheatButtonsVisible(GameAPP.developerMode);
+        AttachCheatRevealTrigger();
+    }
+
+    private void CollectCheatButtons()
+    {
+        cheatButtons.Clear();
+        var seen = new HashSet<GameObject>();
+        foreach (var btn in GetComponentsInChildren<OptionBtn>(true))
+        {
+            if (btn != null && (btn.optionType == 1 || btn.optionType == 2 || btn.optionType == 3))
+            {
+                if (seen.Add(btn.gameObject)) cheatButtons.Add(btn.gameObject);
+            }
+        }
+        foreach (var btn in GetComponentsInChildren<Button>(true))
+        {
+            if (btn != null && InvokesMethod(btn.onClick, nameof(OnLockAlmanacMenu)) && seen.Add(btn.gameObject))
+                cheatButtons.Add(btn.gameObject);
+        }
+        foreach (var btn in GetComponentsInChildren<UIButton>(true))
+        {
+            if (btn != null && InvokesMethod(btn.clickEvent, nameof(OnLockAlmanacMenu)) && seen.Add(btn.gameObject))
+                cheatButtons.Add(btn.gameObject);
+        }
+        foreach (var btn in GetComponentsInChildren<UIBtn>(true))
+        {
+            if (btn != null && InvokesMethod(btn.clickEvent, nameof(OnLockAlmanacMenu)) && seen.Add(btn.gameObject))
+                cheatButtons.Add(btn.gameObject);
+        }
+        foreach (var btn in GetComponentsInChildren<NormalBtn>(true))
+        {
+            if (btn != null && InvokesMethod(btn.clickEvent, nameof(OnLockAlmanacMenu)) && seen.Add(btn.gameObject))
+                cheatButtons.Add(btn.gameObject);
+        }
+    }
+
+    private static bool InvokesMethod(UnityEventBase unityEvent, string methodName)
+    {
+        if (unityEvent == null) return false;
+        int count = unityEvent.GetPersistentEventCount();
+        for (int i = 0; i < count; i++)
+        {
+            if (string.Equals(unityEvent.GetPersistentMethodName(i), methodName, StringComparison.Ordinal))
+                return true;
+        }
+        return false;
+    }
+
+    private void SetCheatButtonsVisible(bool visible)
+    {
+        cheatButtonsVisible = visible;
+        for (int i = 0; i < cheatButtons.Count; i++)
+        {
+            if (cheatButtons[i] != null) cheatButtons[i].SetActive(visible);
+        }
+    }
+
+    internal void ToggleCheatButtons()
+    {
+        SetCheatButtonsVisible(!cheatButtonsVisible);
+        GameAPP.PlaySound(19);
+        InGameText.EnsureToastHost()?.ShowText(cheatButtonsVisible ? "调试选项已显示" : "调试选项已隐藏", 2f, -400f);
+    }
+
+    private void AttachCheatRevealTrigger()
+    {
+        if (cheatButtons.Count == 0) return;
+        foreach (var label in GetComponentsInChildren<TMP_Text>(true))
+        {
+            if (label == null) continue;
+            string src = EnglishRuntimeTranslator.SourceText(label)?.Trim();
+            if (src == "设置" || string.Equals(src, "Settings", StringComparison.OrdinalIgnoreCase))
+            {
+                label.raycastTarget = true;
+                var trigger = label.gameObject.GetComponent<OptionCheatRevealTrigger>()
+                    ?? label.gameObject.AddComponent<OptionCheatRevealTrigger>();
+                trigger.menu = this;
+                return;
+            }
+        }
     }
 
     private static void Bind(Toggle view, bool state, UnityAction<bool> set)
@@ -135,5 +220,29 @@ public class OptionMenu : BaseMenu
         {
             if (UIModalInput.CanReceive(view)) set(value);
         });
+    }
+}
+
+internal sealed class OptionCheatRevealTrigger : MonoBehaviour, IPointerClickHandler
+{
+    private const int RequiredTaps = 5;
+    private const float ResetWindowSeconds = 3f;
+
+    internal OptionMenu menu;
+    private int tapCount;
+    private float lastTapTime;
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (menu == null || !UIModalInput.CanReceive(menu)) return;
+        float now = Time.unscaledTime;
+        if (now - lastTapTime > ResetWindowSeconds) tapCount = 0;
+        lastTapTime = now;
+        tapCount++;
+        if (tapCount >= RequiredTaps)
+        {
+            tapCount = 0;
+            menu.ToggleCheatButtons();
+        }
     }
 }

@@ -185,18 +185,23 @@ public class MainMenu : BaseMenu
         RefreshAdventureProgress();
     }
 
+    private static bool HasCompletedAdventure(int stage) =>
+        GameAPP.developerMode
+        || (GameAPP.advLevelCompleted != null && stage >= 0 && stage < GameAPP.advLevelCompleted.Length && GameAPP.advLevelCompleted[stage]);
+
     private void RefreshAdventureProgress()
     {
         foreach (var label in GetComponentsInChildren<AdvantureLevelText>(true))
         {
             if (label != null) label.Refresh();
         }
+        bool advCleared = HasCompletedAdventure(45);
         foreach (var entry in new[] { hotLevelEnter, TravelEnter, MystriousEnter, RecipeEnter, GardenEnter })
-            if (entry != null) entry.SetActive(true);
+            if (entry != null) entry.SetActive(advCleared);
 
-        SetTombstoneState(challengeLevel, true);
-        SetTombstoneState(izLevel, true);
-        SetTombstoneState(survivalLevel, true);
+        SetTombstoneState(challengeLevel, HasCompletedAdventure(9));
+        SetTombstoneState(izLevel, HasCompletedAdventure(18));
+        SetTombstoneState(survivalLevel, HasCompletedAdventure(27));
     }
 
     private void SetTombstoneState(UIButton_mainMenu button, bool unlocked)
