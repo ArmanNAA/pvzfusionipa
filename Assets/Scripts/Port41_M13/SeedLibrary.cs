@@ -647,7 +647,30 @@ public void RemoveCardGroup(UIButton groupButton)
         {
             if (added.Add(id)) basics.Add((PlantType)id);
         }
-        return CreateNewTypeofCards(NormalCardGroup, basics, AttachDuplicateExtraCard, true, "普通植物");
+        return CreateNewTypeofCards(NormalCardGroup, basics, card => { ApplyBasicPlantLock(card); AttachDuplicateExtraCard(card); }, true, "普通植物");
+    }
+
+    private static readonly Color LockedCardTint = new Color(0.4f, 0.4f, 0.4f, 1f);
+
+    // Basic plants unlock through Adventure progress (PlantDataManager holds the per-level rules),
+    // matching the PC game. Modes that grant every plant keep the full roster.
+    private void ApplyBasicPlantLock(CardUI card)
+    {
+        if (card == null || GameAPP.developerMode || UIMgr.UsesEasyTravel(board)) return;
+        if (board != null && board.boardTag.allCards) return;
+        if (GameAPP.theBoardType == (int)LevelType.StarAdvanture) return;
+
+        card.SetLibraryUnlockCheck(PlantDataManager.IsUnlocked);
+        if (card.CanSelectFromLibrary) return;
+
+        GameObject slot = card.parent != null ? card.parent : card.gameObject;
+        foreach (var img in slot.GetComponentsInChildren<Image>(true))
+            img.color = LockedCardTint;
+        if (slot.transform.childCount > 0)
+        {
+            var bgCost = slot.transform.GetChild(0).Find("Cost")?.GetComponent<TMP_Text>();
+            if (bgCost != null) bgCost.text = "未解锁";
+        }
     }
 
     public CardUI SetTreasureCard(TreasureCardData data, Transform targetPage)

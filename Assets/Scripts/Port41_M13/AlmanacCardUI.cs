@@ -74,7 +74,7 @@ public class AlmanacCardUI : MonoBehaviour, IPointerEnterHandler, IEventSystemHa
         {
             _plantType = value;
             realType = value;
-            bool unlocked = EvolutionCardIndex.IsUnlocked((int)value);
+            bool unlocked = EvolutionCardIndex.IsKnownInAlmanac((int)value);
             ChangeSprite(value);
             if (shadowMask != null) shadowMask.enabled = !unlocked;
             if (cost != null)

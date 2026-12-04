@@ -44,6 +44,8 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 	private int lastDisplayedCost;
 	private bool lastDisplayedLock;
 	private bool libraryRequiresUnlock;
+	// Optional unlock rule for library cards. When null, library locks use the fusion unlock list.
+	private System.Func<int, bool> libraryUnlockCheck;
 	private bool pendingLibraryPortrait;
 	private bool daytimePenaltyApplied;
 	private bool progressionApplied;
@@ -61,7 +63,15 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 
 	public bool IsEvolutionCard { get; private set; }
 	public bool CanSelectFromLibrary => !libraryRequiresUnlock || GameAPP.developerMode ||
-		EvolutionCardIndex.IsUnlocked(theSeedType);
+		(libraryUnlockCheck != null ? libraryUnlockCheck(theSeedType) : EvolutionCardIndex.IsUnlocked(theSeedType));
+
+	/// <summary>Lock this library card behind a custom unlock rule (e.g. Adventure progress for basic plants).</summary>
+	internal void SetLibraryUnlockCheck(System.Func<int, bool> check)
+	{
+		libraryUnlockCheck = check;
+		libraryRequiresUnlock = check != null;
+		RefreshCost();
+	}
 	internal Sprite IconSprite => Icon()?.sprite;
 
 	internal void ApplyExtraCardVisual(bool extra)
@@ -113,6 +123,7 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 		isAvailable = true;
 		isExtra = false;
 		libraryRequiresUnlock = false;
+		libraryUnlockCheck = null;
 		pendingLibraryPortrait = false;
 		daytimePenaltyApplied = false;
 		var icon = Icon();
@@ -155,6 +166,7 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 		isExtra = extra;
 		isSelected = false;
 		libraryRequiresUnlock = requiresUnlock;
+		libraryUnlockCheck = null;
 		pendingLibraryPortrait = true;
 		ApplyExtraCardVisual(extra);
 		RefreshCost();

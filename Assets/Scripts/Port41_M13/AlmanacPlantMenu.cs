@@ -172,7 +172,7 @@ public class AlmanacPlantMenu : AlmanacSecondMenu
         ShowPlants(types.Contains);
     }
     public void LookUlti() => ShowPlants(Lawnf.IsUltiPlant);
-    public void LookUnlocked() => ShowPlants(type => EvolutionCardIndex.IsUnlocked((int)type));
+    public void LookUnlocked() => ShowPlants(type => EvolutionCardIndex.IsKnownInAlmanac((int)type));
     public void LookWater() => ShowPlants(TypeMgr.IsWaterPlant);
     public void LookWhite() => ShowPlants(type => InCategory(type, PlantCategory.WhiteCardPlants));
     public void RefreshEventSelection(AlmanacCardUI card)
@@ -183,7 +183,7 @@ public class AlmanacPlantMenu : AlmanacSecondMenu
             return;
         }
         if (card.shadowMask != null)
-            card.shadowMask.enabled = !EvolutionCardIndex.IsUnlocked((int)card.PlantType);
+            card.shadowMask.enabled = !EvolutionCardIndex.IsKnownInAlmanac((int)card.PlantType);
     }
     public void RefreshEventSelection() => LookFirst();
 

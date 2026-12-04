@@ -31,6 +31,12 @@ public static class EvolutionCardIndex
 	public static bool IsUnlocked(int id) =>
 		GameAPP.unlockMixPlant[id] || EvolutionModeDirector.GrantsUltimateFusion(id);
 
+	/// <summary>Whether the Almanac shows this plant as discovered: basic plants follow Adventure
+	/// progress (PlantDataManager, same rule as the seed picker); fusions keep the fusion unlock list.</summary>
+	public static bool IsKnownInAlmanac(int id) =>
+		GameAPP.developerMode
+		|| (Lawnf.IsBasicPlant((MixData.PlantType)id) ? PlantDataManager.IsUnlocked(id) : IsUnlocked(id));
+
 	public static bool IsAdvanced(int id)
 	{
 		return MixData.data.TryGetParents(id, out int a, out int b)
