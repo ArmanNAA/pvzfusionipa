@@ -257,7 +257,12 @@ public class TreasureManager : MonoBehaviour
         }
         if (!tasks.TryPeek(out var task)) return;
         foreach (var label in evaText)
-            if (label != null) label.text = $"即将撤离（{Mathf.CeilToInt(Mathf.Max(0f, task.timer))}）";
+            if (label != null)
+            {
+                // Updated every frame; translate here so the English sticks.
+                string text = EnglishLocalizationManager.Translate($"即将撤离（{Mathf.CeilToInt(Mathf.Max(0f, task.timer))}）");
+                if (label.text != text) label.text = text;
+            }
         if (!task.Check()) return;
         tasks.Dequeue();
         Settle(true);

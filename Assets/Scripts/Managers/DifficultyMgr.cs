@@ -32,13 +32,13 @@ public class DifficultyMgr : MonoBehaviour
 		{
 			slider.SetValueWithoutNotify(lockedDifficulty);
 			GameAPP.difficulty = lockedDifficulty;
-			if (t != null) t.text = "锁定";
+			if (t != null) SetLabel("锁定");
 			return;
 		}
 
 		GameAPP.difficulty = (int)slider.value;
 		if (t == null) return;
-		t.text = slider.value switch
+		SetLabel(slider.value switch
 		{
 			0f => "简单模式",
 			1f => "普通模式",
@@ -47,6 +47,14 @@ public class DifficultyMgr : MonoBehaviour
 			4f => "极难模式",
 			5f => "你确定？",
 			_ => t.text
-		};
+		});
+	}
+
+	// Update() rewrites this label every frame, so the runtime translator's English never sticks.
+	// Translate here, and only assign when the text actually changes.
+	private void SetLabel(string chinese)
+	{
+		string text = EnglishLocalizationManager.Translate(chinese);
+		if (t.text != text) t.text = text;
 	}
 }

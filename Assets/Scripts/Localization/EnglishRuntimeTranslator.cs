@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,6 +13,13 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
     private const int MaxTrackedComponents = 20000;
 
     private static EnglishRuntimeTranslator instance;
+
+    // Legacy UI Text only understands closed <b>/<i>/<size>/<color> tags and prints anything else
+    // literally. The pack's strings are written for TextMeshPro, so drop the tags legacy Text can't use.
+    private static readonly Regex LegacyUnsupportedTag = new Regex(
+        @"</?(size|align|alpha|line-height|voffset|font|mark|cspace|mspace|indent|margin|pos|sprite|lowercase|uppercase|smallcaps|s|u|sup|sub|nobr|width|rotate|style|link|gradient|page)(=[^>]*)?>",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex AnyTag = new Regex(@"<[^>]*>", RegexOptions.Compiled);
 
     private readonly Dictionary<int, string> lastTextById = new Dictionary<int, string>();
     // Component instance id -> the Chinese text it held before we translated it.
@@ -134,9 +142,13 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
                 continue;
             }
 
-            if (EnglishLocalizationManager.ContainsCjk(current))
+            if (EnglishLocalizationManager.ContainsCjk(current) || EnglishLocalizationManager.IsLevelName(current))
             {
                 string translated = EnglishLocalizationManager.Translate(current);
+                if (translated != current && !t.richText)
+                {
+                    translated = AnyTag.Replace(translated, string.Empty);
+                }
                 if (translated != current)
                 {
                     t.text = translated;
@@ -163,9 +175,15 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
                 continue;
             }
 
-            if (EnglishLocalizationManager.ContainsCjk(current))
+            if (EnglishLocalizationManager.ContainsCjk(current) || EnglishLocalizationManager.IsLevelName(current))
             {
                 string translated = EnglishLocalizationManager.Translate(current);
+                if (translated != current)
+                {
+                    translated = t.supportRichText
+                        ? LegacyUnsupportedTag.Replace(translated, string.Empty)
+                        : AnyTag.Replace(translated, string.Empty);
+                }
                 if (translated != current)
                 {
                     t.text = translated;

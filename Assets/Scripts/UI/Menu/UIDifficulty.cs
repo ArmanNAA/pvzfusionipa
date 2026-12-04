@@ -14,10 +14,17 @@ public class UIDifficulty : MonoBehaviour
 	{
 		if (t == null) return;
 		if (GameAPP.developerMode)
-			t.text = "难度：开了";
+			SetText(EnglishLocalizationManager.Translate("难度：开了"));
 		else if (GameAPP.theBoardType == (int)LevelType.SkinLevel)
-			t.text = "难度：6";
+			SetText(EnglishLocalizationManager.Translate("难度：6"));
 		else
-			t.text = $"难度：{GameAPP.difficulty}";
+			SetText(EnglishLocalizationManager.Translate($"难度：{GameAPP.difficulty}"));
+	}
+
+	// Rewritten every frame: translate here (the runtime translator's changes would be overwritten)
+	// and only touch the text when it actually changes.
+	private void SetText(string value)
+	{
+		if (t.text != value) t.text = value;
 	}
 }

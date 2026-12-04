@@ -17,8 +17,12 @@ public class UIZombieNum : MonoBehaviour
 		if (t == null) return;
 		if (ReferenceEquals(board, null)) board = Board.Instance;
 		if (board != null)
-			t.text = board.boardTag.isFruitNinjia
+		{
+			// Rewritten every frame, so translate here; the runtime translator's change would not stick.
+			string text = EnglishLocalizationManager.Translate(board.boardTag.isFruitNinjia
 				? $"场上敌人数量：{board.theCurrentNumOfZombieUncontroled}\n当前分数：{(int)board.thePoints}"
-				: $"场上敌人数量：{board.theCurrentNumOfZombieUncontroled}";
+				: $"场上敌人数量：{board.theCurrentNumOfZombieUncontroled}");
+			if (t.text != text) t.text = text;
+		}
 	}
 }

@@ -98,17 +98,41 @@ private void InitGoodsList()
                 if (child != null && child.gameObject != samplePage)
                     Destroy(child.gameObject);
             }
+            // The container is a Page pager that shows one child at a time; each child must be a copy of
+            // samplePage (which has the grid layout) holding up to pageSize goods. Putting the goods straight
+            // into the container left them ungridded with only one visible.
+            Transform page = null, firstPage = null;
+            int onPage = pageSize;
             for (int i = 0; i < datas.datas.Count; i++)
             {
                 var item = datas.datas[i];
                 if (item == null) continue;
-                var slot = Instantiate(goodsPrefab, container);
+                if (onPage >= pageSize)
+                {
+                    var pageGo = Instantiate(samplePage, container, false);
+                    pageGo.name = $"Page{container.childCount - 1}";
+                    pageGo.SetActive(true);
+                    page = pageGo.transform;
+                    if (firstPage == null) firstPage = page;
+                    onPage = 0;
+                }
+                var slot = Instantiate(goodsPrefab, page);
+                onPage++;
                 slot.gameObject.name = item.itemType.ToString();
                 slot.shopItem = item;
                 slot.theEvent ??= new UnityEngine.Events.UnityEvent();
                 var captured = slot;
                 slot.theEvent.AddListener(() => PurchaseGoods(captured));
                 slot.gameObject.SetActive(true);
+            }
+            // Show only the first page we just built (old children are destroyed at end of frame).
+            if (firstPage != null)
+            {
+                for (int i = 0; i < container.childCount; i++)
+                {
+                    var child = container.GetChild(i);
+                    if (child.gameObject != samplePage) child.gameObject.SetActive(child == firstPage);
+                }
             }
         }
         public void PurchaseGoods(GardenShopSlot slot)
