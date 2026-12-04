@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: CherryShooter
+  m_EditorClassIdentifier:
+  thePlantType: 1002
+  displayName: 樱桃射手
+  almanacDescription: "子弹击中僵尸后会爆炸，伤害由范围内僵尸均摊\n登场后立即发射3发威力600的爆炸樱桃子弹"
+  cd: 50
+  cost: 250
+  entityComponents:
+  - rid: 8364240269216842070
+  - rid: 8364240269216842071
+  - rid: 8364240269216842072
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240269216842070
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 0
+    - rid: 8364240269216842071
+      type: {class: ShootComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        shootSound: 6
+        bulletType: 2
+        shootDamage: 60
+        speedMultiplier: 1
+        shootInterval: 1.5
+        shootTimer: 0
+        bulletSpeed: 6
+        manualCooldown: 0
+        bulletType2: 6
+        damageMultiplier: 10
+    - rid: 8364240269216842072
+      type: {class: EnermyDetectComponent, ns: NewPVZ, asm: NewPVZ}
+      data: {}

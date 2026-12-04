@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: Peashooter
+  m_EditorClassIdentifier:
+  thePlantType: 0
+  displayName: 豌豆射手
+  almanacDescription: 向前发射豌豆，攻击同一行的僵尸。
+  cd: 7.5
+  cost: 100
+  entityComponents:
+  - rid: 8364240142289076224
+  - rid: 8364240205306920983
+  - rid: 8364240205306920984
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240142289076224
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 0
+    - rid: 8364240205306920983
+      type: {class: ShootComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        shootSound: 6
+        bulletType: 0
+        shootDamage: 20
+        speedMultiplier: 1
+        shootInterval: 1.5
+        shootTimer: 0
+        bulletSpeed: 6
+        manualCooldown: 0
+        bulletType2: 0
+        damageMultiplier: 1
+    - rid: 8364240205306920984
+      type: {class: EnermyDetectComponent, ns: NewPVZ, asm: NewPVZ}
+      data: {}

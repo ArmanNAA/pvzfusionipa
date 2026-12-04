@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b67e3221c6d3ff7dae98f2cfeb236c5, type: 3}
+  m_Name: JackboxZombie
+  m_EditorClassIdentifier:
+  hasStats: 1
+  data:
+    theZombieType: JackboxZombie
+    theAttackDamage: 50
+    theMaxHealth: 720
+    theFirstArmorMaxHealth: 0
+    theSecondArmorMaxHealth: 0
+    cost: 150
+    summonLevel: 3
+    summonWeight: 1000
+    armor: 0
+    cd: 0
+  notes: 小丑
+  categories: []
+  waterForm: Nothing

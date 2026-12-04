@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: CherryChomper
+  m_EditorClassIdentifier:
+  thePlantType: 1012
+  displayName: 樱桃大嘴花
+  almanacDescription: 吃掉僵尸后，在前方一格释放樱桃爆炸效果
+  cd: 50
+  cost: 300
+  entityComponents:
+  - rid: 8364240315156529223
+  - rid: 8364240315156529224
+  - rid: 8364240315156529225
+  - rid: 8364240315156529226
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240315156529223
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 0
+    - rid: 8364240315156529224
+      type: {class: DamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        attackDamage: 1800
+    - rid: 8364240315156529225
+      type: {class: ChomperComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        biteRangeCells: 1.5
+        chewDuration: 40
+    - rid: 8364240315156529226
+      type: {class: ExplodeOnChompComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        radius: 2
+        rowRadius: 1

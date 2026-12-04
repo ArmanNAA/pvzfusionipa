@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: Sunflower
+  m_EditorClassIdentifier:
+  thePlantType: 1
+  displayName: 向日葵
+  almanacDescription: 定期生产阳光，为种植和融合提供资源。
+  cd: 7.5
+  cost: 50
+  entityComponents:
+  - rid: 8364240159589269584
+  - rid: 8364240159589269585
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240159589269584
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 0
+    - rid: 8364240159589269585
+      type: {class: ProduceComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        produceCount: 1
+        produceCost: 25
+        chewProduceMultiplier: 1
+        speedMultiplier: 1
+        produceInterval: 25
+        produceTimer: 5

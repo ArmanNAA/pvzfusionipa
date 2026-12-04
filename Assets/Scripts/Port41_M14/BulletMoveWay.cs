@@ -1,0 +1,21 @@
+public enum BulletMoveWay
+{
+	MoveRight = 0,
+	Puff = 1,
+	MoveRight_threePeater = 2,
+	Track = 3,
+	Fly = 4,
+	Free = 5,
+	Left = 6,
+	Split_left = 7,
+	Throw = 8,
+	Cannon = 9,
+	PeaNut = 10,
+	Stable = 11,
+	SmoothTrack = 12,
+	Sin = 13,
+	Spin = 14,
+	Jump = 15,
+	SuperGatling = 16,
+	None = 17,
+}

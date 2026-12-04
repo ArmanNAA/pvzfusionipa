@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da6c2149c52a105f13496183f5e04ff, type: 3}
+  m_Name: Zombie_cone
+  m_EditorClassIdentifier:
+  theZombieType: 2
+  displayName: 路障僵尸
+  almanacDescription: 路障可以承受少量伤害。
+  summonLevel: 2
+  summonWeight: 4000
+  entityComponents:
+  - rid: 8364240315156529467
+  - rid: 8364240315156529468
+  - rid: 8364240315156529469
+  - rid: 8364240315156529470
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240315156529467
+      type: {class: DamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        attackDamage: 50
+    - rid: 8364240315156529468
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 270
+        unbreakable: 0
+    - rid: 8364240315156529469
+      type: {class: DamageSpriteComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        rendererPath: Rig/40_anim_cone/Sprite
+        useEntityHealth: 0
+        strictThresholds: 0
+        intactSprite: {fileID: 21300000, guid: 5f97a0a2c4d8f1843b6a6c45069bfe6f, type: 2}
+        stages:
+        - maxHealthRatio: 0.6666667
+          sprite: {fileID: 21300000, guid: 7dceb3f260618ec44b6dec556071b4fe, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+        - maxHealthRatio: 0.33333334
+          sprite: {fileID: 21300000, guid: 60cf8ffc8f958024b88daa8ae193275e, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+    - rid: 8364240315156529470
+      type: {class: FirstArmorComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        maxHealth: 370
+        bulletHitSounds: 1d0000001e000000
+        replaceBulletHitSound: 0
+        damageRendererPath:
+        coveredRendererPath: Rig/39_anim_hair/Sprite

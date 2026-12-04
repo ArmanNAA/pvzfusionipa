@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: SunChomper
+  m_EditorClassIdentifier:
+  thePlantType: 1009
+  displayName: 阳光大嘴花
+  almanacDescription: 咀嚼期间获得2倍阳光产量
+  cd: 7.5
+  cost: 200
+  entityComponents:
+  - rid: 8364240269216842514
+  - rid: 8364240269216842515
+  - rid: 8364240269216842516
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240269216842514
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 0
+    - rid: 8364240269216842515
+      type: {class: ChomperComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        biteRangeCells: 1.5
+        chewDuration: 40
+    - rid: 8364240269216842516
+      type: {class: ProduceComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        produceCount: 1
+        produceCost: 25
+        chewProduceMultiplier: 2
+        speedMultiplier: 1
+        produceInterval: 25
+        produceTimer: 0

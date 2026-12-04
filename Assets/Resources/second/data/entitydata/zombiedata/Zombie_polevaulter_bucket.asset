@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da6c2149c52a105f13496183f5e04ff, type: 3}
+  m_Name: Zombie_polevaulter_bucket
+  m_EditorClassIdentifier:
+  theZombieType: 7
+  displayName: 铁桶撑杆僵尸
+  almanacDescription: 可以跳过遇到的第一株植物，随后缓慢前行。
+  summonLevel: 4
+  summonWeight: 1000
+  entityComponents:
+  - rid: 8364240315156529747
+  - rid: 8364240315156529748
+  - rid: 8364240315156529749
+  - rid: 8364240430674739901
+  - rid: 8364240430674739902
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240315156529747
+      type: {class: DamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        attackDamage: 50
+    - rid: 8364240315156529748
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 500
+        unbreakable: 0
+    - rid: 8364240315156529749
+      type: {class: PoleVaultComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        landingDistanceInCells: 0.875
+    - rid: 8364240430674739901
+      type: {class: DamageSpriteComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        rendererPath: Rig/22_anim_head1/Sprite/Bucket
+        useEntityHealth: 0
+        strictThresholds: 0
+        intactSprite: {fileID: 21300000, guid: 2936c0a39f2f3504ba084d133957d3c1, type: 2}
+        stages:
+        - maxHealthRatio: 0.6666667
+          sprite: {fileID: 21300000, guid: 98386b812334bb94f8dea2d0a70280f6, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+        - maxHealthRatio: 0.33333334
+          sprite: {fileID: 21300000, guid: f29d688c2d2b9e84abd41b2b9f071d8f, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+    - rid: 8364240430674739902
+      type: {class: FirstArmorComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        maxHealth: 1100
+        bulletHitSounds: 1f000000
+        replaceBulletHitSound: 1
+        damageRendererPath:
+        coveredRendererPath:

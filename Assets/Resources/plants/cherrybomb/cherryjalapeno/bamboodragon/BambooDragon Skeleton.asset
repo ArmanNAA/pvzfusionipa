@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8da9418a6bf493e93ef4c7b7575847, type: 3}
+  m_Name: BambooDragon Skeleton
+  m_EditorClassIdentifier:
+  m_SpriteBones:
+  - m_Name: bone_1
+    m_Guid: 6b9c09007a3ce254280cee1381076197
+    m_Position: {x: 380.27972, y: 218.47264, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.9112043, w: 0.4119548}
+    m_Length: 163.648
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_2
+    m_Guid: 4ded5a1c5226317479b326bf78e49de8
+    m_Position: {x: 163.64803, y: 2.4027173E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.17174733, w: 0.98514104}
+    m_Length: 207.0168
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_3
+    m_Guid: 2a099d48e4c24d94a8b3ac24bcd5edc5
+    m_Position: {x: 272.0251, y: 24.597239, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.84939814, w: 0.5277527}
+    m_Length: 75.42873
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_4
+    m_Guid: 9956a1dd3dfb5464dae7312bd9c9cffb
+    m_Position: {x: 71.08575, y: -7.53982E-07, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.05835472, w: 0.9982959}
+    m_Length: 55.964264
+    m_ParentId: 5
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_5
+    m_Guid: b15e3aabd71154d4db3c0deac28571f2
+    m_Position: {x: 55.96427, y: 1.16139345E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.30477932, w: 0.95242304}
+    m_Length: 39.31111
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760
+  - m_Name: bone_6
+    m_Guid: 231499dd5955cd04d890023021b170ea
+    m_Position: {x: 75.42873, y: -3.4235272E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.15827158, w: 0.98739564}
+    m_Length: 71.085754
+    m_ParentId: 2
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294902015
+  - m_Name: bone_7
+    m_Guid: 7899b25edf2008e4db9b4d362481a78e
+    m_Position: {x: 130.56271, y: 139.31133, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.84926075, w: 0.5279738}
+    m_Length: 32.744305
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278223103
+  - m_Name: bone_8
+    m_Guid: 9f794e631dba3b04689b5813da435f4c
+    m_Position: {x: 32.744293, y: 6.032323E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.53825945, w: 0.8427792}
+    m_Length: 33.248177
+    m_ParentId: 6
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255488
+  - m_Name: bone_9
+    m_Guid: cabf3da4b3aed0b4b8d09c0511cc78df
+    m_Position: {x: 309.70895, y: 149.23592, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.35797277, w: 0.93373203}
+    m_Length: 24.672832
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286643968
+  - m_Name: bone_10
+    m_Guid: 6784ac83004fd8d4990a39c0cd922b71
+    m_Position: {x: 24.672855, y: -1.9442254E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.37877992, w: 0.9254868}
+    m_Length: 16.73186
+    m_ParentId: 8
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294934528
+  - m_Name: bone_11
+    m_Guid: 38e7cba324c3ba24c808f85f3e3db562
+    m_Position: {x: 264.55704, y: 22.2332, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.71088445, w: 0.7033088}
+    m_Length: 57.731815
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901888
+  - m_Name: bone_12
+    m_Guid: f2ec8552c9c994240a732c4b91eeb042
+    m_Position: {x: 57.731815, y: -9.959174E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.1674108, w: 0.9858872}
+    m_Length: 49.615833
+    m_ParentId: 10
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286578943
+  - m_Name: bone_13
+    m_Guid: e322a5587d258cb47bbe94a2ec7bc54c
+    m_Position: {x: 49.61583, y: -6.0558914E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.20242646, w: 0.97929746}
+    m_Length: 28.028963
+    m_ParentId: 11
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_14
+    m_Guid: fcfc329f1f7582447b3a7cd636455bf1
+    m_Position: {x: 261.053, y: 236.42885, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.92789775, w: 0.37283474}
+    m_Length: 63.82099
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_15
+    m_Guid: 0cec16af2255d074299908baa16dd896
+    m_Position: {x: 63.820984, y: 2.4400924E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.24702744, w: 0.9690085}
+    m_Length: 83.1088
+    m_ParentId: 13
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_16
+    m_Guid: 254611ad512ac2f48986eeaf92ebe28c
+    m_Position: {x: 368.16235, y: 218.3015, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.94078535, w: 0.33900282}
+    m_Length: 141.06898
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760

@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: SuperChomper
+  m_EditorClassIdentifier:
+  thePlantType: 1017
+  displayName: 超级大嘴花
+  almanacDescription: 啃咬前方僵尸造成100伤害并回复100生命，随后吐出一枚造成40伤害的子弹。每40秒获得一次吞噬次数
+  cd: 30
+  cost: 300
+  entityComponents:
+  - rid: 8364240382601199758
+  - rid: 8364240382601199759
+  - rid: 8364240382601199760
+  - rid: 8364240475822489631
+  - rid: 8364240475822489632
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240382601199758
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 4000
+        unbreakable: 0
+    - rid: 8364240382601199759
+      type: {class: ShootComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        shootSound: 6
+        bulletType: 5
+        shootDamage: 40
+        speedMultiplier: 1
+        shootInterval: 1.5
+        shootTimer: 0
+        bulletSpeed: 6
+        manualCooldown: 1
+        bulletType2: 0
+        damageMultiplier: 1
+    - rid: 8364240382601199760
+      type: {class: SuperChomperComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        biteRangeCells: 1.5
+        biteDamage: 100
+        healPerBite: 100
+        swallowInterval: 40
+    - rid: 8364240475822489631
+      type: {class: DamageSpriteComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        rendererPath: Rig/Chomper_face_upper
+        useEntityHealth: 1
+        strictThresholds: 0
+        intactSprite: {fileID: 21300000, guid: 651311964f968d24d917a32136664cb3, type: 2}
+        stages:
+        - maxHealthRatio: 0.6666667
+          sprite: {fileID: 21300000, guid: 7c95f04b4b10ecc4ea8b27d1fd60fb51, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+        - maxHealthRatio: 0.33333334
+          sprite: {fileID: 21300000, guid: 70194a3f9198262429fb70f88c691922, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+    - rid: 8364240475822489632
+      type: {class: DamageSpriteComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        rendererPath: Rig/Chomper_body
+        useEntityHealth: 1
+        strictThresholds: 0
+        intactSprite: {fileID: 21300000, guid: 022a8ba145713a54482d2eb2aeb3e9b0, type: 2}
+        stages:
+        - maxHealthRatio: 0.6666667
+          sprite: {fileID: 21300000, guid: b7a05332c3e2ebf449ab26b01919fd38, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+        - maxHealthRatio: 0.33333334
+          sprite: {fileID: 21300000, guid: 3142c1472b519574e8faf97b949f5a3f, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}

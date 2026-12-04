@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8da9418a6bf493e93ef4c7b7575847, type: 3}
+  m_Name: HorseZombie Skeleton
+  m_EditorClassIdentifier:
+  m_SpriteBones:
+  - m_Name: bone_1
+    m_Guid: c70d9fb1807f7ed4ca9962d64aedc392
+    m_Position: {x: 750.5325, y: 400.26065, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.99943626, w: 0.033573117}
+    m_Length: 117.36205
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_2
+    m_Guid: 31dc6349c72dc3d4e8d369acf36ab9e1
+    m_Position: {x: 117.36205, y: -4.5620265E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.06064753, w: 0.9981593}
+    m_Length: 263.5911
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_3
+    m_Guid: 1d7cd37374359b94291d37aa38332356
+    m_Position: {x: 263.5911, y: -4.684648E-07, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.2398041, w: 0.9708213}
+    m_Length: 145.164
+    m_ParentId: 1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360

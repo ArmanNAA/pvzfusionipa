@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: PotatoNut
+  m_EditorClassIdentifier:
+  thePlantType: 1013
+  displayName: 土豆坚果
+  almanacDescription: 每损失1000生命值，在本格释放土豆爆炸
+  cd: 30
+  cost: 75
+  entityComponents:
+  - rid: 8364240315156529355
+  - rid: 8364240315156529356
+  - rid: 8364240315156529357
+  - rid: 8364240315156529358
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240315156529355
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 4000
+        unbreakable: 0
+    - rid: 8364240315156529356
+      type: {class: DamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        attackDamage: 600
+    - rid: 8364240315156529357
+      type: {class: DamageSpriteComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        rendererPath: Art/PotatoMine_body
+        useEntityHealth: 1
+        strictThresholds: 0
+        intactSprite: {fileID: 21300000, guid: 8587d7e9d0bfefc4cb20e524c370d175, type: 2}
+        stages:
+        - maxHealthRatio: 0.6666667
+          sprite: {fileID: 21300000, guid: 8a2b20694b41c3b44a5be514a1ca9814, type: 2}
+          particle: {fileID: 114703437598541787, guid: 05d79a397f1cd3c43a701c431ef1d84b, type: 2}
+          particleOffset: {x: -0.13964964, y: 0.8229362}
+        - maxHealthRatio: 0.33333334
+          sprite: {fileID: 21300000, guid: 7e406885aed28a54c8359fe310409f2c, type: 2}
+          particle: {fileID: 114703437598541787, guid: 05d79a397f1cd3c43a701c431ef1d84b, type: 2}
+          particleOffset: {x: -0.13964964, y: 0.8229362}
+    - rid: 8364240315156529358
+      type: {class: ExplodeOnDamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        healthPerExplosion: 1000
+        radius: 0.5
+        rowRadius: 0
+        explosionKind: 1

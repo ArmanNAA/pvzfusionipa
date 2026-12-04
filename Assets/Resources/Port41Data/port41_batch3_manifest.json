@@ -1,0 +1,3348 @@
+{
+  "schemaVersion": 1,
+  "batch": "M4_Batch3",
+  "plants": [
+    {
+      "seedType": 19,
+      "enumName": "SeaShroom",
+      "nameZh": "海蘑菇",
+      "prefabResPath": "Port41/Plants_B3/SeaShroom/SeaShroomPrefab",
+      "previewResPath": "Port41/Plants_B3/SeaShroom/SeaShroomPreview",
+      "maxHealth": 300,
+      "attackInterval": 1.5,
+      "produceInterval": 0.0,
+      "attackDamage": 20,
+      "cost": 0,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": true,
+      "isShort": true
+    },
+    {
+      "seedType": 20,
+      "enumName": "Plantern",
+      "nameZh": "路灯花",
+      "prefabResPath": "Port41/Plants_B3/Plantern/PlanternPrefab",
+      "previewResPath": "Port41/Plants_B3/Plantern/PlanternPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 25,
+      "cd": 15.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 21,
+      "enumName": "Cactus",
+      "nameZh": "仙人掌",
+      "prefabResPath": "Port41/Plants_B3/Cactus/CactusPrefab",
+      "previewResPath": "Port41/Plants_B3/Cactus/CactusPreview",
+      "maxHealth": 300,
+      "attackInterval": 1.5,
+      "produceInterval": 0.0,
+      "attackDamage": 20,
+      "cost": 125,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 22,
+      "enumName": "Blover",
+      "nameZh": "三叶草",
+      "prefabResPath": "Port41/Plants_B3/Blover/BloverPrefab",
+      "previewResPath": "Port41/Plants_B3/Blover/BloverPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 100,
+      "cd": 15.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 23,
+      "enumName": "StarFruit",
+      "nameZh": "杨桃",
+      "prefabResPath": "Port41/Plants_B3/StarFruit/StarfruitPrefab",
+      "previewResPath": "Port41/Plants_B3/StarFruit/StarfruitPreview",
+      "maxHealth": 300,
+      "attackInterval": 1.5,
+      "produceInterval": 0.0,
+      "attackDamage": 20,
+      "cost": 125,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 24,
+      "enumName": "Pumpkin",
+      "nameZh": "南瓜",
+      "prefabResPath": "Port41/Plants_B3/Pumpkin/PumpkinPrefab",
+      "previewResPath": "Port41/Plants_B3/Pumpkin/PumpkinPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 125,
+      "cd": 30.0,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": true,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 25,
+      "enumName": "Magnetshroom",
+      "nameZh": "磁力菇",
+      "prefabResPath": "Port41/Plants_B3/Magnetshroom/MagnetshroomPrefab",
+      "previewResPath": "Port41/Plants_B3/Magnetshroom/MagnetshroomPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 100,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 26,
+      "enumName": "Cabbagepult",
+      "nameZh": "卷心菜投手",
+      "prefabResPath": "Port41/Plants_B3/Cabbagepult/CabbagepultPrefab",
+      "previewResPath": "Port41/Plants_B3/Cabbagepult/CabbagepultPreview",
+      "maxHealth": 300,
+      "attackInterval": 3.0,
+      "produceInterval": 0.0,
+      "attackDamage": 40,
+      "cost": 100,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 27,
+      "enumName": "Pot",
+      "nameZh": "花盆",
+      "prefabResPath": "Port41/Plants_B3/Pot/PotPrefab",
+      "previewResPath": "Port41/Plants_B3/Pot/PotPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 25,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": true,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 28,
+      "enumName": "Cornpult",
+      "nameZh": "玉米投手",
+      "prefabResPath": "Port41/Plants_B3/Cornpult/CornpultPrefab",
+      "previewResPath": "Port41/Plants_B3/Cornpult/CornpultPreview",
+      "maxHealth": 300,
+      "attackInterval": 3.0,
+      "produceInterval": 0.0,
+      "attackDamage": 20,
+      "cost": 100,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 29,
+      "enumName": "Garlic",
+      "nameZh": "大蒜",
+      "prefabResPath": "Port41/Plants_B3/Garlic/GarlicPrefab",
+      "previewResPath": "Port41/Plants_B3/Garlic/GarlicPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 50,
+      "cd": 7.5,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 30,
+      "enumName": "Umbrellaleaf",
+      "nameZh": "叶子保护伞",
+      "prefabResPath": "Port41/Plants_B3/Umbrellaleaf/UmbrellaleafPrefab",
+      "previewResPath": "Port41/Plants_B3/Umbrellaleaf/UmbrellaleafPreview",
+      "maxHealth": 1000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 100,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 31,
+      "enumName": "Marigold",
+      "nameZh": "金盏花",
+      "prefabResPath": "Port41/Plants_B3/Marigold/MarigoldPrefab",
+      "previewResPath": "Port41/Plants_B3/Marigold/MarigoldPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 25.0,
+      "attackDamage": 0,
+      "cost": 25,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 32,
+      "enumName": "Melonpult",
+      "nameZh": "西瓜投手",
+      "prefabResPath": "Port41/Plants_B3/Melonpult/MelonpultPrefab",
+      "previewResPath": "Port41/Plants_B3/Melonpult/MelonpultPreview",
+      "maxHealth": 300,
+      "attackInterval": 3.0,
+      "produceInterval": 0.0,
+      "attackDamage": 80,
+      "cost": 300,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 211,
+      "enumName": "CoffeeBean",
+      "nameZh": "咖啡豆",
+      "prefabResPath": "Port41/Plants_B3/CoffeeBean/CoffeeBeanPrefab",
+      "previewResPath": "Port41/Plants_B3/CoffeeBean/CoffeeBeanPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 75,
+      "cd": 30.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": true,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 224,
+      "enumName": "BucketPlant",
+      "nameZh": "铁桶",
+      "prefabResPath": "Port41/Plants_B3/BucketPlant/BucketPlantPrefab",
+      "previewResPath": "Port41/Plants_B3/BucketPlant/BucketPlantPreview",
+      "maxHealth": 2000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 50,
+      "cd": 30.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 225,
+      "enumName": "HelmetPlant",
+      "nameZh": "橄榄帽",
+      "prefabResPath": "Port41/Plants_B3/HelmetPlant/HelmetPlantPrefab",
+      "previewResPath": "Port41/Plants_B3/HelmetPlant/HelmetPlantPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 100,
+      "cd": 50.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 1087,
+      "enumName": "LanternPumpkin",
+      "nameZh": "流明南瓜",
+      "prefabResPath": "Port41/Plants_B3/LanternPumpkin/LanternPumpkinPrefab",
+      "previewResPath": "Port41/Plants_B3/LanternPumpkin/LanternPumpkinPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 150,
+      "cd": 30.0,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": true,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1088,
+      "enumName": "CactusPumpkin",
+      "nameZh": "仙人掌南瓜",
+      "prefabResPath": "Port41/Plants_B3/CactusPumpkin/CactusPumpkinPrefab",
+      "previewResPath": "Port41/Plants_B3/CactusPumpkin/CactusPumpkinPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 250,
+      "cd": 30.0,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": true,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1089,
+      "enumName": "StarPumpkin",
+      "nameZh": "杨桃南瓜",
+      "prefabResPath": "Port41/Plants_B3/StarPumpkin/StarPumpkinPrefab",
+      "previewResPath": "Port41/Plants_B3/StarPumpkin/StarPumpkinPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 250,
+      "cd": 30.0,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": true,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1091,
+      "enumName": "BlowerPumpkin",
+      "nameZh": "三叶南瓜",
+      "prefabResPath": "Port41/Plants_B3/BlowerPumpkin/BloverPumpkinPrefab",
+      "previewResPath": "Port41/Plants_B3/BlowerPumpkin/BloverPumpkinPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 225,
+      "cd": 30.0,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": true,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1092,
+      "enumName": "MagnetPumpkin",
+      "nameZh": "磁性南瓜",
+      "prefabResPath": "Port41/Plants_B3/MagnetPumpkin/MagnetPumpkinPrefab",
+      "previewResPath": "Port41/Plants_B3/MagnetPumpkin/MagnetPumpkinPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 20,
+      "cost": 225,
+      "cd": 30.0,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": true,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1164,
+      "enumName": "CherryPumpkin",
+      "nameZh": "樱桃南瓜",
+      "prefabResPath": "Port41/Plants_B3/CherryPumpkin/CherryPumpkinPrefab",
+      "previewResPath": "Port41/Plants_B3/CherryPumpkin/CherryPumpkinPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 275,
+      "cd": 30.0,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": true,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1190,
+      "enumName": "PotatoPumpkin",
+      "nameZh": "土豆南瓜",
+      "prefabResPath": "Port41/Plants_B3/PotatoPumpkin/PotatoPumpkinPrefab",
+      "previewResPath": "Port41/Plants_B3/PotatoPumpkin/PotatoPumpkinPreview",
+      "maxHealth": 4000,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 150,
+      "cd": 30.0,
+      "isNut": true,
+      "isPotatoMine": false,
+      "isPumpkin": true,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 1112,
+      "enumName": "CabbagePot",
+      "nameZh": "卷心菜花盆",
+      "prefabResPath": "Port41/Plants_B3/CabbagePot/CabbagePotPrefab",
+      "previewResPath": "Port41/Plants_B3/CabbagePot/CabbagePotPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 100,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": true,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 1114,
+      "enumName": "CornPot",
+      "nameZh": "玉米花盆",
+      "prefabResPath": "Port41/Plants_B3/CornPot/CornPotPrefab",
+      "previewResPath": "Port41/Plants_B3/CornPot/CornPotPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 100,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": true,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 1125,
+      "enumName": "MelonPot",
+      "nameZh": "西瓜花盆",
+      "prefabResPath": "Port41/Plants_B3/MelonPot/MelonPotPrefab",
+      "previewResPath": "Port41/Plants_B3/MelonPot/MelonPotPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 150,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": true,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 1184,
+      "enumName": "SunPot",
+      "nameZh": "阳光花盆",
+      "prefabResPath": "Port41/Plants_B3/SunPot/SunPotPrefab",
+      "previewResPath": "Port41/Plants_B3/SunPot/SunPotPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 25.0,
+      "attackDamage": 0,
+      "cost": 50,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": true,
+      "isFly": false,
+      "isWater": false,
+      "isShort": true
+    },
+    {
+      "seedType": 1111,
+      "enumName": "SunCabbage",
+      "nameZh": "阳光卷心菜投手",
+      "prefabResPath": "Port41/Plants_B3/SunCabbage/SunCabbagePrefab",
+      "previewResPath": "Port41/Plants_B3/SunCabbage/SunCabbagePreview",
+      "maxHealth": 300,
+      "attackInterval": 5.0,
+      "produceInterval": 0.0,
+      "attackDamage": 50,
+      "cost": 50,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1113,
+      "enumName": "CornCabbage",
+      "nameZh": "玉米卷投手",
+      "prefabResPath": "Port41/Plants_B3/CornCabbage/CornCabbagePrefab",
+      "previewResPath": "Port41/Plants_B3/CornCabbage/CornCabbagePreview",
+      "maxHealth": 300,
+      "attackInterval": 3.0,
+      "produceInterval": 0.0,
+      "attackDamage": 40,
+      "cost": 200,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1116,
+      "enumName": "WinterMelon",
+      "nameZh": "冰瓜",
+      "prefabResPath": "Port41/Plants_B3/WinterMelon/WinterMelonPrefab",
+      "previewResPath": "Port41/Plants_B3/WinterMelon/WinterMelonPreview",
+      "maxHealth": 300,
+      "attackInterval": 3.0,
+      "produceInterval": 0.0,
+      "attackDamage": 80,
+      "cost": 375,
+      "cd": 50.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1121,
+      "enumName": "CornMelon",
+      "nameZh": "玉米瓜投手",
+      "prefabResPath": "Port41/Plants_B3/CornMelon/CornMelonPrefab",
+      "previewResPath": "Port41/Plants_B3/CornMelon/CornMelonPreview",
+      "maxHealth": 300,
+      "attackInterval": 3.0,
+      "produceInterval": 0.0,
+      "attackDamage": 140,
+      "cost": 400,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1149,
+      "enumName": "FireMelon",
+      "nameZh": "火瓜",
+      "prefabResPath": "Port41/Plants_B3/FireMelon/FireMelonPrefab",
+      "previewResPath": "Port41/Plants_B3/FireMelon/FireMelonPreview",
+      "maxHealth": 300,
+      "attackInterval": 3.0,
+      "produceInterval": 0.0,
+      "attackDamage": 120,
+      "cost": 425,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1140,
+      "enumName": "TwinMarigold",
+      "nameZh": "双子金盏花",
+      "prefabResPath": "Port41/Plants_B3/TwinMarigold/TwinMarigoldPrefab",
+      "previewResPath": "Port41/Plants_B3/TwinMarigold/TwinMarigoldPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 20.0,
+      "attackDamage": 0,
+      "cost": 50,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1084,
+      "enumName": "StarBlover",
+      "nameZh": "杨桃五叶草",
+      "prefabResPath": "Port41/Plants_B3/StarBlover/StarBloverPrefab",
+      "previewResPath": "Port41/Plants_B3/StarBlover/StarBloverPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 225,
+      "cd": 15.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1085,
+      "enumName": "CacstusStar",
+      "nameZh": "仙人掌杨桃",
+      "prefabResPath": "Port41/Plants_B3/CacstusStar/CactusStarPrefab",
+      "previewResPath": "Port41/Plants_B3/CacstusStar/CactusStarPreview",
+      "maxHealth": 300,
+      "attackInterval": 1.5,
+      "produceInterval": 0.0,
+      "attackDamage": 30,
+      "cost": 250,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1150,
+      "enumName": "GoldMagnet",
+      "nameZh": "吸金磁",
+      "prefabResPath": "Port41/Plants_B3/GoldMagnet/GoldMagnetPrefab",
+      "previewResPath": "Port41/Plants_B3/GoldMagnet/GoldMagnetPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 125,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1197,
+      "enumName": "StarTorch",
+      "nameZh": "杨桃树桩",
+      "prefabResPath": "Port41/Plants_B3/StarTorch/StarTorchPrefab",
+      "previewResPath": "Port41/Plants_B3/StarTorch/StarTorchPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 0,
+      "cost": 300,
+      "cd": 7.5,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 1198,
+      "enumName": "JalaStar",
+      "nameZh": "火爆杨桃",
+      "prefabResPath": "Port41/Plants_B3/JalaStar/JalaStarPrefab",
+      "previewResPath": "Port41/Plants_B3/JalaStar/JalaStarPreview",
+      "maxHealth": 300,
+      "attackInterval": 0.0,
+      "produceInterval": 0.0,
+      "attackDamage": 1800,
+      "cost": 250,
+      "cd": 50.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    },
+    {
+      "seedType": 910,
+      "enumName": "UltimateGloom",
+      "nameZh": "究极忧郁菇",
+      "prefabResPath": "Port41/Plants_B3/UltimateGloom/UltimateGloomPrefab",
+      "previewResPath": "Port41/Plants_B3/UltimateGloom/UltimateGloomPreview",
+      "maxHealth": 300,
+      "attackInterval": 1.9,
+      "produceInterval": 0.0,
+      "attackDamage": 100,
+      "cost": 550,
+      "cd": 90.0,
+      "isNut": false,
+      "isPotatoMine": false,
+      "isPumpkin": false,
+      "isPot": false,
+      "isFly": false,
+      "isWater": false,
+      "isShort": false
+    }
+  ],
+  "bullets": [
+    {
+      "bulletType": 37,
+      "enumName": "Bullet_cactus",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_cactus",
+      "damage": 20
+    },
+    {
+      "bulletType": 39,
+      "enumName": "Bullet_star",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_star",
+      "damage": 20
+    },
+    {
+      "bulletType": 42,
+      "enumName": "Bullet_cactusStar",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_cactusStar",
+      "damage": 20
+    },
+    {
+      "bulletType": 48,
+      "enumName": "Bullet_superStar",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_superStar",
+      "damage": 40
+    },
+    {
+      "bulletType": 52,
+      "enumName": "Bullet_cabbage",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_cabbage",
+      "damage": 40
+    },
+    {
+      "bulletType": 53,
+      "enumName": "Bullet_sunCabbage",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_sunCabbage",
+      "damage": 50
+    },
+    {
+      "bulletType": 54,
+      "enumName": "Bullet_kernal",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_kernal",
+      "damage": 20
+    },
+    {
+      "bulletType": 55,
+      "enumName": "Bullet_butter",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_butter",
+      "damage": 40
+    },
+    {
+      "bulletType": 59,
+      "enumName": "Bullet_melon",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_melon",
+      "damage": 80
+    },
+    {
+      "bulletType": 60,
+      "enumName": "Bullet_winterMelon",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_winterMelon",
+      "damage": 80
+    },
+    {
+      "bulletType": 66,
+      "enumName": "Bullet_cornMelon",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_cornMelon",
+      "damage": 140
+    },
+    {
+      "bulletType": 67,
+      "enumName": "Bullet_butterMelon",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_butterMelon",
+      "damage": 160
+    },
+    {
+      "bulletType": 86,
+      "enumName": "Bullet_fireMelon",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_fireMelon",
+      "damage": 120
+    },
+    {
+      "bulletType": 98,
+      "enumName": "Bullet_silverCoin",
+      "prefabResPath": "Port41/Bullets_B3/Bullet_silverCoin",
+      "damage": 20
+    }
+  ],
+  "recipes": [
+    {
+      "left": 28,
+      "right": 1120,
+      "result": 1120,
+      "ordered": true
+    },
+    {
+      "left": 5,
+      "right": 22,
+      "result": 1486,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 5,
+      "result": 1486,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 7,
+      "result": 1492,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 22,
+      "result": 1492,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 13,
+      "result": 1495,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 30,
+      "result": 1495,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 25,
+      "result": 1494,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 13,
+      "result": 1494,
+      "ordered": true
+    },
+    {
+      "left": 0,
+      "right": 32,
+      "result": 1496,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 0,
+      "result": 1496,
+      "ordered": true
+    },
+    {
+      "left": 0,
+      "right": 26,
+      "result": 1499,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 0,
+      "result": 1499,
+      "ordered": true
+    },
+    {
+      "left": 9,
+      "right": 32,
+      "result": 1500,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 9,
+      "result": 1500,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 13,
+      "result": 1501,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 29,
+      "result": 1501,
+      "ordered": true
+    },
+    {
+      "left": 17,
+      "right": 24,
+      "result": 1464,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 17,
+      "result": 1464,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 21,
+      "result": 1463,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 13,
+      "result": 1463,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 29,
+      "result": 1461,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 23,
+      "result": 1461,
+      "ordered": true
+    },
+    {
+      "left": 10,
+      "right": 23,
+      "result": 1457,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 10,
+      "result": 1457,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 30,
+      "result": 1455,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 11,
+      "result": 1455,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 30,
+      "result": 1453,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 7,
+      "result": 1453,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 31,
+      "result": 1447,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 7,
+      "result": 1447,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 13,
+      "result": 1441,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 23,
+      "result": 1441,
+      "ordered": true
+    },
+    {
+      "left": 14,
+      "right": 26,
+      "result": 1439,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 14,
+      "result": 1439,
+      "ordered": true
+    },
+    {
+      "left": 14,
+      "right": 28,
+      "result": 1434,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 14,
+      "result": 1434,
+      "ordered": true
+    },
+    {
+      "left": 14,
+      "right": 32,
+      "result": 1433,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 14,
+      "result": 1433,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 10,
+      "result": 1427,
+      "ordered": true
+    },
+    {
+      "left": 10,
+      "right": 21,
+      "result": 1427,
+      "ordered": true
+    },
+    {
+      "left": 4,
+      "right": 22,
+      "result": 1426,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 4,
+      "result": 1426,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 22,
+      "result": 1420,
+      "ordered": true
+    },
+    {
+      "left": 17,
+      "right": 26,
+      "result": 1417,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 17,
+      "result": 1417,
+      "ordered": true
+    },
+    {
+      "left": 17,
+      "right": 32,
+      "result": 1418,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 17,
+      "result": 1418,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 17,
+      "result": 1415,
+      "ordered": true
+    },
+    {
+      "left": 17,
+      "right": 21,
+      "result": 1415,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 0,
+      "result": 1412,
+      "ordered": true
+    },
+    {
+      "left": 0,
+      "right": 23,
+      "result": 1412,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 28,
+      "result": 1411,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 11,
+      "result": 1411,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 11,
+      "result": 1408,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 32,
+      "result": 1408,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 16,
+      "result": 1400,
+      "ordered": true
+    },
+    {
+      "left": 16,
+      "right": 28,
+      "result": 1400,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 26,
+      "result": 1399,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 11,
+      "result": 1399,
+      "ordered": true
+    },
+    {
+      "left": 16,
+      "right": 26,
+      "result": 1398,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 16,
+      "result": 1398,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 21,
+      "result": 1393,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 7,
+      "result": 1393,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 18,
+      "result": 1391,
+      "ordered": true
+    },
+    {
+      "left": 18,
+      "right": 29,
+      "result": 1391,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 13,
+      "result": 1378,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 26,
+      "result": 1378,
+      "ordered": true
+    },
+    {
+      "left": 10,
+      "right": 28,
+      "result": 1376,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 10,
+      "result": 1376,
+      "ordered": true
+    },
+    {
+      "left": 10,
+      "right": 26,
+      "result": 1375,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 10,
+      "result": 1375,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 13,
+      "result": 1374,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 22,
+      "result": 1374,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 17,
+      "result": 1372,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 8,
+      "result": 1380,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 7,
+      "result": 1493,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 22,
+      "result": 1437,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 0,
+      "result": 1404,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 1109,
+      "result": 1405,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 14,
+      "result": 1442,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 11,
+      "result": 1454,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 19,
+      "result": 1460,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 16,
+      "result": 1474,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 10,
+      "result": 1436,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 14,
+      "result": 1435,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 16,
+      "result": 1413,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 1168,
+      "result": 1407,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 11,
+      "result": 1371,
+      "ordered": true
+    },
+    {
+      "left": 6,
+      "right": 31,
+      "result": 1446,
+      "ordered": true
+    },
+    {
+      "left": 6,
+      "right": 21,
+      "result": 1488,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 26,
+      "result": 1369,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 7,
+      "result": 1369,
+      "ordered": true
+    },
+    {
+      "left": 10,
+      "right": 31,
+      "result": 1367,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 10,
+      "result": 1367,
+      "ordered": true
+    },
+    {
+      "left": 8,
+      "right": 23,
+      "result": 1365,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 8,
+      "result": 1365,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 13,
+      "result": 1363,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 28,
+      "result": 1363,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 22,
+      "result": 1359,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 26,
+      "result": 1359,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 22,
+      "result": 1360,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 28,
+      "result": 1360,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 22,
+      "result": 1361,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 32,
+      "result": 1361,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 20,
+      "result": 1358,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 7,
+      "result": 1358,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 23,
+      "result": 1356,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 7,
+      "result": 1356,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 11,
+      "result": 1355,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 29,
+      "result": 1355,
+      "ordered": true
+    },
+    {
+      "left": 1,
+      "right": 22,
+      "result": 1348,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 1,
+      "result": 1348,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 28,
+      "result": 1346,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 7,
+      "result": 1346,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 13,
+      "result": 1343,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 32,
+      "result": 1343,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 20,
+      "result": 1341,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 11,
+      "result": 1341,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 4,
+      "result": 1340,
+      "ordered": true
+    },
+    {
+      "left": 4,
+      "right": 19,
+      "result": 1339,
+      "ordered": true
+    },
+    {
+      "left": 10,
+      "right": 20,
+      "result": 1338,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 10,
+      "result": 1338,
+      "ordered": true
+    },
+    {
+      "left": 17,
+      "right": 28,
+      "result": 1337,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 17,
+      "result": 1337,
+      "ordered": true
+    },
+    {
+      "left": 1168,
+      "right": 22,
+      "result": 1471,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 1168,
+      "result": 1471,
+      "ordered": true
+    },
+    {
+      "left": 14,
+      "right": 29,
+      "result": 1328,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 14,
+      "result": 1328,
+      "ordered": true
+    },
+    {
+      "left": 14,
+      "right": 20,
+      "result": 1379,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 14,
+      "result": 1379,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 32,
+      "result": 1352,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 7,
+      "result": 1350,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 6,
+      "result": 1349,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 19,
+      "result": 1334,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 5,
+      "result": 1327,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 29,
+      "result": 1323,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 1,
+      "result": 1324,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 25,
+      "result": 1314,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 32,
+      "result": 1314,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 20,
+      "result": 1309,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 3,
+      "result": 1309,
+      "ordered": true
+    },
+    {
+      "left": 1,
+      "right": 23,
+      "result": 1307,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 1,
+      "result": 1307,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 11,
+      "result": 1303,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 6,
+      "result": 1302,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 8,
+      "result": 1305,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 13,
+      "result": 1392,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 18,
+      "result": 1430,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 5,
+      "result": 1456,
+      "ordered": true
+    },
+    {
+      "left": 4,
+      "right": 31,
+      "result": 1296,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 4,
+      "result": 1296,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 9,
+      "result": 1294,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 7,
+      "result": 1291,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 10,
+      "result": 1297,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 8,
+      "result": 1286,
+      "ordered": true
+    },
+    {
+      "left": 8,
+      "right": 32,
+      "result": 1286,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 31,
+      "result": 1284,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 3,
+      "result": 1284,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 25,
+      "result": 1279,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 3,
+      "result": 1279,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 29,
+      "result": 1278,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 3,
+      "result": 1278,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 11,
+      "result": 1277,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 23,
+      "result": 1277,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 10,
+      "result": 1276,
+      "ordered": true
+    },
+    {
+      "left": 10,
+      "right": 22,
+      "result": 1276,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 11,
+      "result": 1275,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 22,
+      "result": 1275,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 9,
+      "result": 1273,
+      "ordered": true
+    },
+    {
+      "left": 9,
+      "right": 22,
+      "result": 1273,
+      "ordered": true
+    },
+    {
+      "left": 0,
+      "right": 20,
+      "result": 1373,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 0,
+      "result": 1373,
+      "ordered": true
+    },
+    {
+      "left": 1030,
+      "right": 20,
+      "result": 1381,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 1030,
+      "result": 1381,
+      "ordered": true
+    },
+    {
+      "left": 1090,
+      "right": 20,
+      "result": 1382,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 1090,
+      "result": 1382,
+      "ordered": true
+    },
+    {
+      "left": 1032,
+      "right": 20,
+      "result": 1383,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 1032,
+      "result": 1383,
+      "ordered": true
+    },
+    {
+      "left": 0,
+      "right": 29,
+      "result": 1385,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 0,
+      "result": 1385,
+      "ordered": true
+    },
+    {
+      "left": 1030,
+      "right": 29,
+      "result": 1386,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 1030,
+      "result": 1386,
+      "ordered": true
+    },
+    {
+      "left": 1090,
+      "right": 29,
+      "result": 1387,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 1090,
+      "result": 1387,
+      "ordered": true
+    },
+    {
+      "left": 1032,
+      "right": 29,
+      "result": 1388,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 1032,
+      "result": 1388,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 28,
+      "result": 1263,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 3,
+      "result": 1263,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 26,
+      "result": 1262,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 3,
+      "result": 1262,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 32,
+      "result": 1261,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 3,
+      "result": 1261,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 23,
+      "result": 1257,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 3,
+      "result": 1257,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 21,
+      "result": 1256,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 3,
+      "result": 1256,
+      "ordered": true
+    },
+    {
+      "left": 3,
+      "right": 22,
+      "result": 1255,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 3,
+      "result": 1255,
+      "ordered": true
+    },
+    {
+      "left": 11,
+      "right": 31,
+      "result": 1251,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 11,
+      "result": 1251,
+      "ordered": true
+    },
+    {
+      "left": 2,
+      "right": 22,
+      "result": 1244,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 2,
+      "result": 1244,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 2,
+      "result": 1243,
+      "ordered": true
+    },
+    {
+      "left": 5,
+      "right": 20,
+      "result": 1241,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 5,
+      "result": 1241,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 8,
+      "result": 1230,
+      "ordered": false
+    },
+    {
+      "left": 0,
+      "right": 22,
+      "result": 1216,
+      "ordered": false
+    },
+    {
+      "left": 11,
+      "right": 25,
+      "result": 1213,
+      "ordered": false
+    },
+    {
+      "left": 28,
+      "right": 25,
+      "result": 1209,
+      "ordered": false
+    },
+    {
+      "left": 26,
+      "right": 25,
+      "result": 1489,
+      "ordered": false
+    },
+    {
+      "left": 30,
+      "right": 2,
+      "result": 1207,
+      "ordered": false
+    },
+    {
+      "left": 30,
+      "right": 3,
+      "result": 1206,
+      "ordered": false
+    },
+    {
+      "left": 30,
+      "right": 22,
+      "result": 1204,
+      "ordered": false
+    },
+    {
+      "left": 9,
+      "right": 23,
+      "result": 1201,
+      "ordered": false
+    },
+    {
+      "left": 23,
+      "right": 16,
+      "result": 1198,
+      "ordered": false
+    },
+    {
+      "left": 23,
+      "right": 18,
+      "result": 1197,
+      "ordered": false
+    },
+    {
+      "left": 7,
+      "right": 32,
+      "result": 1196,
+      "ordered": false
+    },
+    {
+      "left": 21,
+      "right": 11,
+      "result": 1191,
+      "ordered": false
+    },
+    {
+      "left": 31,
+      "right": 1,
+      "result": 1187,
+      "ordered": false
+    },
+    {
+      "left": 30,
+      "right": 21,
+      "result": 1186,
+      "ordered": false
+    },
+    {
+      "left": 30,
+      "right": 20,
+      "result": 1185,
+      "ordered": false
+    },
+    {
+      "left": 22,
+      "right": 29,
+      "result": 1181,
+      "ordered": false
+    },
+    {
+      "left": 22,
+      "right": 8,
+      "result": 1176,
+      "ordered": false
+    },
+    {
+      "left": 29,
+      "right": 7,
+      "result": 1172,
+      "ordered": false
+    },
+    {
+      "left": 24,
+      "right": 24,
+      "result": 1410,
+      "ordered": false
+    },
+    {
+      "left": 6,
+      "right": 26,
+      "result": 1281,
+      "ordered": true
+    },
+    {
+      "left": 6,
+      "right": 28,
+      "result": 1203,
+      "ordered": true
+    },
+    {
+      "left": 6,
+      "right": 32,
+      "result": 1280,
+      "ordered": true
+    },
+    {
+      "left": 6,
+      "right": 30,
+      "result": 1301,
+      "ordered": true
+    },
+    {
+      "left": 6,
+      "right": 23,
+      "result": 1183,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 7,
+      "result": 1158,
+      "ordered": true
+    },
+    {
+      "left": 7,
+      "right": 25,
+      "result": 1158,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 3,
+      "result": 1293,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 21,
+      "result": 1076,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 1,
+      "result": 1077,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 20,
+      "result": 1078,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 23,
+      "result": 1083,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 22,
+      "result": 1086,
+      "ordered": true
+    },
+    {
+      "left": 19,
+      "right": 25,
+      "result": 1101,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 21,
+      "result": 1079,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 20,
+      "result": 1079,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 22,
+      "result": 1080,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 20,
+      "result": 1080,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 23,
+      "result": 1081,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 20,
+      "result": 1081,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 22,
+      "result": 1082,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 21,
+      "result": 1082,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 22,
+      "result": 1084,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 23,
+      "result": 1084,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 21,
+      "result": 1085,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 23,
+      "result": 1085,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 25,
+      "result": 1093,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 23,
+      "result": 1093,
+      "ordered": true
+    },
+    {
+      "left": 1,
+      "right": 25,
+      "result": 1154,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 1,
+      "result": 1154,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 25,
+      "result": 1100,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 20,
+      "result": 1100,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 25,
+      "result": 1102,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 22,
+      "result": 1102,
+      "ordered": true
+    },
+    {
+      "left": 21,
+      "right": 25,
+      "result": 1103,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 21,
+      "result": 1103,
+      "ordered": true
+    },
+    {
+      "left": 8,
+      "right": 25,
+      "result": 1157,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 8,
+      "result": 1157,
+      "ordered": true
+    },
+    {
+      "left": 1081,
+      "right": 25,
+      "result": 1104,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 1081,
+      "result": 1104,
+      "ordered": true
+    },
+    {
+      "left": 1093,
+      "right": 20,
+      "result": 1104,
+      "ordered": true
+    },
+    {
+      "left": 20,
+      "right": 1093,
+      "result": 1104,
+      "ordered": true
+    },
+    {
+      "left": 1100,
+      "right": 23,
+      "result": 1104,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 1100,
+      "result": 1104,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 18,
+      "result": 1288,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 2,
+      "result": 1164,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 20,
+      "result": 1087,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 21,
+      "result": 1088,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 23,
+      "result": 1089,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 22,
+      "result": 1091,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 25,
+      "result": 1092,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 13,
+      "result": 1202,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 8,
+      "result": 1205,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 3,
+      "result": 1299,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 0,
+      "result": 1318,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 9,
+      "result": 1200,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 4,
+      "result": 1190,
+      "ordered": true
+    },
+    {
+      "left": 1088,
+      "right": 22,
+      "result": 1110,
+      "ordered": true
+    },
+    {
+      "left": 1091,
+      "right": 21,
+      "result": 1110,
+      "ordered": true
+    },
+    {
+      "left": 1,
+      "right": 26,
+      "result": 1111,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 1,
+      "result": 1111,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 28,
+      "result": 1113,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 26,
+      "result": 1113,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 9,
+      "result": 1357,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 3,
+      "result": 1311,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 26,
+      "result": 1112,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 28,
+      "result": 1114,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 30,
+      "result": 1133,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 29,
+      "result": 1130,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 31,
+      "result": 1136,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 32,
+      "result": 1125,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 1,
+      "result": 1184,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 20,
+      "result": 1195,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 10,
+      "result": 1287,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 26,
+      "result": 1128,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 30,
+      "result": 1128,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 28,
+      "result": 1115,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 30,
+      "result": 1115,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 29,
+      "result": 1127,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 30,
+      "result": 1127,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 32,
+      "result": 1131,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 30,
+      "result": 1131,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 10,
+      "result": 1116,
+      "ordered": true
+    },
+    {
+      "left": 10,
+      "right": 32,
+      "result": 1116,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 16,
+      "result": 1149,
+      "ordered": true
+    },
+    {
+      "left": 16,
+      "right": 32,
+      "result": 1149,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 29,
+      "result": 1117,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 28,
+      "result": 1117,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 29,
+      "result": 1118,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 26,
+      "result": 1118,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 29,
+      "result": 1119,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 32,
+      "result": 1119,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 28,
+      "result": 1121,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 32,
+      "result": 1121,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 26,
+      "result": 1124,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 32,
+      "result": 1124,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 1121,
+      "result": 1126,
+      "ordered": true
+    },
+    {
+      "left": 1121,
+      "right": 26,
+      "result": 1126,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 1124,
+      "result": 1126,
+      "ordered": true
+    },
+    {
+      "left": 1124,
+      "right": 28,
+      "result": 1126,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 1113,
+      "result": 1126,
+      "ordered": true
+    },
+    {
+      "left": 1113,
+      "right": 32,
+      "result": 1126,
+      "ordered": true
+    },
+    {
+      "left": 26,
+      "right": 31,
+      "result": 1134,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 26,
+      "result": 1134,
+      "ordered": true
+    },
+    {
+      "left": 13,
+      "right": 31,
+      "result": 1502,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 13,
+      "result": 1502,
+      "ordered": true
+    },
+    {
+      "left": 28,
+      "right": 31,
+      "result": 1138,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 28,
+      "result": 1138,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 31,
+      "result": 1143,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 30,
+      "result": 1143,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 31,
+      "result": 1145,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 29,
+      "result": 1145,
+      "ordered": true
+    },
+    {
+      "left": 8,
+      "right": 31,
+      "result": 1449,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 8,
+      "result": 1449,
+      "ordered": true
+    },
+    {
+      "left": 32,
+      "right": 31,
+      "result": 1141,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 32,
+      "result": 1141,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 31,
+      "result": 1140,
+      "ordered": true
+    },
+    {
+      "left": 1144,
+      "right": 29,
+      "result": 1148,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 1144,
+      "result": 1148,
+      "ordered": true
+    },
+    {
+      "left": 1146,
+      "right": 30,
+      "result": 1148,
+      "ordered": true
+    },
+    {
+      "left": 30,
+      "right": 1146,
+      "result": 1148,
+      "ordered": true
+    },
+    {
+      "left": 31,
+      "right": 25,
+      "result": 1150,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 31,
+      "result": 1150,
+      "ordered": true
+    },
+    {
+      "left": 2,
+      "right": 25,
+      "result": 1166,
+      "ordered": true
+    },
+    {
+      "left": 25,
+      "right": 2,
+      "result": 1166,
+      "ordered": true
+    },
+    {
+      "left": 1420,
+      "right": 22,
+      "result": 998,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 1420,
+      "result": 998,
+      "ordered": true
+    },
+    {
+      "left": 1116,
+      "right": 1316,
+      "result": 957,
+      "ordered": true
+    },
+    {
+      "left": 1316,
+      "right": 1116,
+      "result": 957,
+      "ordered": true
+    },
+    {
+      "left": 1109,
+      "right": 29,
+      "result": 1329,
+      "ordered": true
+    },
+    {
+      "left": 29,
+      "right": 1109,
+      "result": 1329,
+      "ordered": true
+    },
+    {
+      "left": 1109,
+      "right": 23,
+      "result": 1429,
+      "ordered": true
+    },
+    {
+      "left": 23,
+      "right": 1109,
+      "result": 1429,
+      "ordered": true
+    },
+    {
+      "left": 1152,
+      "right": 25,
+      "result": 942,
+      "ordered": true
+    },
+    {
+      "left": 1066,
+      "right": 1140,
+      "result": 941,
+      "ordered": true
+    },
+    {
+      "left": 1149,
+      "right": 1160,
+      "result": 940,
+      "ordered": true
+    },
+    {
+      "left": 1160,
+      "right": 1149,
+      "result": 940,
+      "ordered": true
+    },
+    {
+      "left": 1092,
+      "right": 25,
+      "result": 935,
+      "ordered": true
+    },
+    {
+      "left": 1135,
+      "right": 1111,
+      "result": 934,
+      "ordered": true
+    },
+    {
+      "left": 1111,
+      "right": 1135,
+      "result": 934,
+      "ordered": true
+    },
+    {
+      "left": 1055,
+      "right": 1150,
+      "result": 932,
+      "ordered": true
+    },
+    {
+      "left": 1150,
+      "right": 1055,
+      "result": 932,
+      "ordered": true
+    },
+    {
+      "left": 1072,
+      "right": 1046,
+      "result": 910,
+      "ordered": true
+    },
+    {
+      "left": 1046,
+      "right": 1072,
+      "result": 910,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 979,
+      "result": 5005,
+      "ordered": true
+    },
+    {
+      "left": 958,
+      "right": 19,
+      "result": 996,
+      "ordered": true
+    },
+    {
+      "left": 940,
+      "right": 28,
+      "result": 991,
+      "ordered": true
+    },
+    {
+      "left": 991,
+      "right": 32,
+      "result": 940,
+      "ordered": true
+    },
+    {
+      "left": 984,
+      "right": 29,
+      "result": 989,
+      "ordered": true
+    },
+    {
+      "left": 989,
+      "right": 20,
+      "result": 984,
+      "ordered": true
+    },
+    {
+      "left": 932,
+      "right": 20,
+      "result": 982,
+      "ordered": true
+    },
+    {
+      "left": 981,
+      "right": 32,
+      "result": 957,
+      "ordered": true
+    },
+    {
+      "left": 952,
+      "right": 32,
+      "result": 914,
+      "ordered": true
+    },
+    {
+      "left": 27,
+      "right": 970,
+      "result": 978,
+      "ordered": true
+    },
+    {
+      "left": 935,
+      "right": 23,
+      "result": 935,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 976,
+      "result": 935,
+      "ordered": true
+    },
+    {
+      "left": 975,
+      "right": 20,
+      "result": 937,
+      "ordered": true
+    },
+    {
+      "left": 5006,
+      "right": 31,
+      "result": 5007,
+      "ordered": true
+    },
+    {
+      "left": 999,
+      "right": 22,
+      "result": 5000,
+      "ordered": true
+    },
+    {
+      "left": 22,
+      "right": 999,
+      "result": 5000,
+      "ordered": true
+    },
+    {
+      "left": 24,
+      "right": 924,
+      "result": 967,
+      "ordered": true
+    },
+    {
+      "left": 953,
+      "right": 26,
+      "result": 966,
+      "ordered": true
+    },
+    {
+      "left": 966,
+      "right": 28,
+      "result": 953,
+      "ordered": true
+    },
+    {
+      "left": 915,
+      "right": 32,
+      "result": 964,
+      "ordered": true
+    },
+    {
+      "left": 964,
+      "right": 28,
+      "result": 915,
+      "ordered": true
+    },
+    {
+      "left": 919,
+      "right": 22,
+      "result": 962,
+      "ordered": true
+    },
+    {
+      "left": 942,
+      "right": 22,
+      "result": 961,
+      "ordered": true
+    },
+    {
+      "left": 961,
+      "right": 25,
+      "result": 942,
+      "ordered": true
+    },
+    {
+      "left": 934,
+      "right": 20,
+      "result": 955,
+      "ordered": true
+    },
+    {
+      "left": 302,
+      "right": 20,
+      "result": 955,
+      "ordered": true
+    },
+    {
+      "left": 910,
+      "right": 20,
+      "result": 949,
+      "ordered": true
+    },
+    {
+      "left": 949,
+      "right": 1070,
+      "result": 910,
+      "ordered": true
+    },
+    {
+      "left": 902,
+      "right": 23,
+      "result": 948,
+      "ordered": true
+    },
+    {
+      "left": 945,
+      "right": 28,
+      "result": 943,
+      "ordered": true
+    },
+    {
+      "left": 901,
+      "right": 22,
+      "result": 939,
+      "ordered": true
+    },
+    {
+      "left": 928,
+      "right": 31,
+      "result": 938,
+      "ordered": true
+    },
+    {
+      "left": 904,
+      "right": 21,
+      "result": 933,
+      "ordered": true
+    },
+    {
+      "left": 916,
+      "right": 32,
+      "result": 923,
+      "ordered": true
+    },
+    {
+      "left": 923,
+      "right": 26,
+      "result": 916,
+      "ordered": true
+    },
+    {
+      "left": 909,
+      "right": 22,
+      "result": 920,
+      "ordered": true
+    },
+    {
+      "left": 920,
+      "right": 23,
+      "result": 909,
+      "ordered": true
+    },
+    {
+      "left": 922,
+      "right": 21,
+      "result": 911,
+      "ordered": true
+    },
+    {
+      "left": 903,
+      "right": 29,
+      "result": 921,
+      "ordered": true
+    }
+  ]
+}

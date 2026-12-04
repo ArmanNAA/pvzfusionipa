@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da6c2149c52a105f13496183f5e04ff, type: 3}
+  m_Name: Zombie_bucket_screendoor
+  m_EditorClassIdentifier:
+  theZombieType: 10
+  displayName: 铁桶门僵尸
+  almanacDescription: 铁门和铁桶可以承受大量伤害。
+  summonLevel: 4
+  summonWeight: 2000
+  entityComponents:
+  - rid: 8364240563586990265
+  - rid: 8364240563586990266
+  - rid: 8364240563586990267
+  - rid: 8364240563586990268
+  - rid: 8364240563586990269
+  - rid: 8364240563586990270
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240563586990265
+      type: {class: DamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        attackDamage: 50
+    - rid: 8364240563586990266
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 270
+        unbreakable: 0
+    - rid: 8364240563586990267
+      type: {class: DamageSpriteComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        rendererPath: Rig/41_anim_bucket/Sprite
+        useEntityHealth: 0
+        strictThresholds: 0
+        intactSprite: {fileID: 21300000, guid: 505249cc3a3e8e543b8c937ca94f8192, type: 2}
+        stages:
+        - maxHealthRatio: 0.6666667
+          sprite: {fileID: 21300000, guid: cf0a2a536c96bbb4fba92f7a97604b6e, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+        - maxHealthRatio: 0.33333334
+          sprite: {fileID: 21300000, guid: d805c14c8e7fd174f98481b24bbd5327, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+    - rid: 8364240563586990268
+      type: {class: FirstArmorComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        maxHealth: 1100
+        bulletHitSounds: 1f000000
+        replaceBulletHitSound: 1
+        damageRendererPath: Rig/41_anim_bucket/Sprite
+        coveredRendererPath: Rig/39_anim_hair/Sprite
+    - rid: 8364240563586990269
+      type: {class: DamageSpriteComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        rendererPath: Rig/32_anim_screendoor/Sprite
+        useEntityHealth: 0
+        strictThresholds: 0
+        intactSprite: {fileID: 21300000, guid: b9729bd8515b4934fb3548f7c4f69696, type: 2}
+        stages:
+        - maxHealthRatio: 0.6666667
+          sprite: {fileID: 21300000, guid: e0dae01583646f04fb1213db9e231840, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+        - maxHealthRatio: 0.33333334
+          sprite: {fileID: 21300000, guid: 1ceff82df8b4e8d4497e95e15bbec6b6, type: 2}
+          particle: {fileID: 0}
+          particleOffset: {x: 0, y: 0}
+    - rid: 8364240563586990270
+      type: {class: SecondArmorComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        maxHealth: 1100
+        bulletHitSounds: 1f000000
+        replaceBulletHitSound: 1
+        damageRendererPath: Rig/32_anim_screendoor/Sprite
+        holdingArmPaths:
+        - Rig/16_Zombie_innerarm_screendoor/Sprite
+        - Rig/33_Zombie_innerarm_screendoor_hand/Sprite
+        - Rig/34_Zombie_outerarm_screendoor/Sprite
+        normalArmPaths:
+        - Rig/12_anim_innerarm3/Sprite
+        - Rig/13_anim_innerarm2/Sprite
+        - Rig/14_anim_innerarm1/Sprite
+        - Rig/35_Zombie_outerarm_hand/Sprite
+        - Rig/36_Zombie_outerarm_upper/Sprite
+        - Rig/38_Zombie_outerarm_lower/Sprite

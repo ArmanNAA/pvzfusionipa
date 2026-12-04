@@ -1,0 +1,35 @@
+namespace NewPVZ
+{
+    public enum PlantType
+    {
+    	Peashooter = 0,
+    	Sunflower = 1,
+    	CherryBomb = 2,
+    	Wallnut = 3,
+    	PotatoMine = 4,
+    	Chomper = 5,
+    	PeaSunFlower = 1000,
+    	TwinSunflower = 1001,
+    	CherryShooter = 1002,
+    	PeaNut = 1003,
+    	PeaMine = 1004,
+    	PeaChomper = 1005,
+    	SunBomb = 1006,
+    	SunNut = 1007,
+    	SunMine = 1008,
+    	SunChomper = 1009,
+    	CherryNut = 1010,
+    	CherryMine = 1011,
+    	CherryChomper = 1012,
+    	PotatoNut = 1013,
+    	NutChomper = 1014,
+    	PotatoChomper = 1015,
+    	SuperGatling = 1016,
+    	SuperChomper = 1017,
+    	Repeater = 1018,
+    	GatlingPea = 1019,
+    	Tallnut = 1020,
+    	LoonNut = 5000,
+    	LoonNut_explode = 5001,
+    }
+}

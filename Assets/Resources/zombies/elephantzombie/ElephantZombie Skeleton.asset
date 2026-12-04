@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8da9418a6bf493e93ef4c7b7575847, type: 3}
+  m_Name: ElephantZombie Skeleton
+  m_EditorClassIdentifier:
+  m_SpriteBones:
+  - m_Name: bone_1
+    m_Guid: 7a2092a4982d0af4d91e03bb414be298
+    m_Position: {x: 270.94446, y: 698.04987, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.7336117, w: 0.6795689}
+    m_Length: 188.87962
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_2
+    m_Guid: e23636a56ac4ce842a91d29f7e9a04b2
+    m_Position: {x: 188.87965, y: -1.782618E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.028786348, w: 0.9995856}
+    m_Length: 169.92609
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_3
+    m_Guid: 3500558ec366a1e4cbb8e9c5c7b8c99b
+    m_Position: {x: 169.92612, y: 6.1978317E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.054025456, w: 0.99853957}
+    m_Length: 152.87337
+    m_ParentId: 1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_4
+    m_Guid: 60dbd6c74960dc5408ab622aac1b2a5a
+    m_Position: {x: 152.87337, y: 3.1468557E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.11386263, w: 0.99349654}
+    m_Length: 118.096375
+    m_ParentId: 2
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_5
+    m_Guid: e3c53aa277d29e541874bca8f8c3e963
+    m_Position: {x: 118.09636, y: -1.9292747E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.32824704, w: 0.944592}
+    m_Length: 62.457462
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760

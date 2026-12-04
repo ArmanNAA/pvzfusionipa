@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: doom_shader
+  m_Shader: {fileID: 4800000, guid: e5bbe2466f3eab44f91e97307722beb1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _BaseTex:
+        m_Texture: {fileID: 2800000, guid: a46c7d273a51fb548ae444b5c20f8b92, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _CloudTex:
+        m_Texture: {fileID: 2800000, guid: 6ec0ee975f69a414fbeffcf570652977, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _DoomTex:
+        m_Texture: {fileID: 2800000, guid: ece252b1ad2fb5844996f0c26d305e68, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MotionTex:
+        m_Texture: {fileID: 2800000, guid: 772c8c59d18c4f42a80217cae503d602, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _StemTex:
+        m_Texture: {fileID: 2800000, guid: 871f2d85a09ddab48ac5bb8ed02ba801, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _VertexColorTex:
+        m_Texture: {fileID: 2800000, guid: dc8c35ffbeae4e748f406108f74675a7, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _BakeMode: 0
+      _CloudDelay: 0.25
+      _DoomOpacity: 1
+      _Duration: 2.3
+      _EffectTime: 0.5
+      _FlashOpacity: 1
+      _FlowStrength: 0.012
+      _FrameCount: 121
+      _GrowDuration: 0.17
+      _SampleRate: 60
+    m_Colors:
+      _BakeRect: {r: 0, g: 0, b: 1, a: 1}
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []

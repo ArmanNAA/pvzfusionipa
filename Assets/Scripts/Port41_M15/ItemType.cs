@@ -1,0 +1,21 @@
+public enum ItemType
+{
+	NormalSun = 0,
+	BigSun = 1,
+	SmallSun = 2,
+	Bucket = 4,
+	Helmet = 6,
+	Jackbox = 7,
+	Pickaxe = 8,
+	LittleSun = 13,
+	SilverCoin = 34,
+	GoldCoin = 35,
+	DiamondCoin = 36,
+	Bean = 37,
+	SmallSilverCoin = 38,
+	SmallGoldCoin = 39,
+	Machine = 41,
+	Portal = 42,
+	BlueSun = 53,
+	SmallBlueSun = 54,
+}

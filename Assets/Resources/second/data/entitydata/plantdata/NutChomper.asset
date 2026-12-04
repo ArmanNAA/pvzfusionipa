@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: NutChomper
+  m_EditorClassIdentifier:
+  thePlantType: 1014
+  displayName: 坚果大嘴
+  almanacDescription: 咀嚼期间每秒恢复50生命值
+  cd: 30
+  cost: 200
+  entityComponents:
+  - rid: 8364240315156529287
+  - rid: 8364240315156529288
+  - rid: 8364240315156529289
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240315156529287
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 4000
+        unbreakable: 0
+    - rid: 8364240315156529288
+      type: {class: ChomperComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        biteRangeCells: 1.5
+        chewDuration: 40
+    - rid: 8364240315156529289
+      type: {class: HealWhileChewingComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        healthPerSecond: 50

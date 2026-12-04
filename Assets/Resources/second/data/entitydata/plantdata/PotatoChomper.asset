@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: PotatoChomper
+  m_EditorClassIdentifier:
+  thePlantType: 1015
+  displayName: 土豆大嘴花
+  almanacDescription: 种植时返还50阳光，吞咽后在前方1格处生成土豆雷
+  cd: 30
+  cost: 175
+  entityComponents:
+  - rid: 8364240315156529421
+  - rid: 8364240315156529422
+  - rid: 8364240315156529423
+  - rid: 8364240315156529424
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240315156529421
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 0
+    - rid: 8364240315156529422
+      type: {class: DamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        attackDamage: 1800
+    - rid: 8364240315156529423
+      type: {class: ChomperComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        biteRangeCells: 0.75
+        chewDuration: 20
+    - rid: 8364240315156529424
+      type: {class: PotatoChomperComponent, ns: NewPVZ, asm: NewPVZ}
+      data: {}

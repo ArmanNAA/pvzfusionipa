@@ -1,0 +1,23 @@
+public enum PlantHealthAdder
+{
+	Invest_无伤通关 = 0,
+	Invest_百花齐放 = 1,
+	Invest_绕口令 = 2,
+	Invest_创伤小组 = 3,
+	Synergy_泰坦之躯 = 4,
+	RandomMix_3 = 5,
+	Random_数这填 = 6,
+	Random_战力飙升 = 7,
+	世纪之盾 = 8,
+	Level = 9,
+	Snow6_Bamboo = 10,
+	倒反天罡 = 11,
+	EventNode = 12,
+	Shooting = 13,
+	RightMenu = 14,
+	TravelData = 15,
+	MaLiang = 16,
+	TravelRogue = 17,
+	TravelRogueEquipmentAura = 18,
+	HoverGarden = 19,
+}

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: CherryBomb
+  m_EditorClassIdentifier:
+  thePlantType: 2
+  displayName: 樱桃炸弹
+  almanacDescription: 种植后立即生效，对3x3范围内僵尸造成灰烬伤害
+  cd: 50
+  cost: 150
+  entityComponents:
+  - rid: 8364240159589269590
+  - rid: 8364240246996992148
+  - rid: 8364240246996992149
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240159589269590
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 1
+    - rid: 8364240246996992148
+      type: {class: DamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        attackDamage: 1800
+    - rid: 8364240246996992149
+      type: {class: ExplosionComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        radius: 2
+        rowRadius: 1
+        fallbackDelay: 1.5
+        manualTrigger: 0
+        shotDamageMultiplier: 0

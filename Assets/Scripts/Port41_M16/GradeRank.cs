@@ -1,0 +1,7 @@
+public enum GradeRank
+{
+	C = 0,
+	B = 1,
+	A = 2,
+	S = 3,
+}

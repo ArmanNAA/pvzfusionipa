@@ -1,0 +1,528 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8da9418a6bf493e93ef4c7b7575847, type: 3}
+  m_Name: EndoFlameGirl Skeleton
+  m_EditorClassIdentifier:
+  m_SpriteBones:
+  - m_Name: bone_1
+    m_Guid: def9abcc12c4795499506a66400f1b83
+    m_Position: {x: 285.09634, y: 267.68744, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.7657675, w: 0.6431175}
+    m_Length: 32.306667
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_2
+    m_Guid: 32d41f688f27d644196c6a5f7723c86c
+    m_Position: {x: 32.306675, y: 3.2216803E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.018303221, w: 0.9998325}
+    m_Length: 65.37074
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_3
+    m_Guid: 23cbdf397b11d2442b378ca6a04fffdb
+    m_Position: {x: 65.370735, y: 3.902843E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.10904029, w: 0.99403733}
+    m_Length: 27.44561
+    m_ParentId: 1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_4
+    m_Guid: 62b640afbe176cf46b875e33a6121596
+    m_Position: {x: 27.445612, y: 2.3641226E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.027355801, w: 0.9996258}
+    m_Length: 161.33891
+    m_ParentId: 2
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_5
+    m_Guid: 6d57bcab066c64144a4afba7725b0a05
+    m_Position: {x: -12.519538, y: 21.33955, z: 0}
+    m_Rotation: {x: 0, y: -0, z: 0.9836957, w: 0.17984137}
+    m_Length: 40.063786
+    m_ParentId: 2
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760
+  - m_Name: bone_6
+    m_Guid: 180c5168e08e4cb42a98f696a5994aa2
+    m_Position: {x: 40.063786, y: -1.4548259E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.30705568, w: 0.95169157}
+    m_Length: 44.280357
+    m_ParentId: 4
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294902015
+  - m_Name: bone_7
+    m_Guid: 69d31016e706ba6409b086668a062419
+    m_Position: {x: 44.28037, y: -1.0892122E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.22502264, w: 0.9743536}
+    m_Length: 28.956808
+    m_ParentId: 5
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278223103
+  - m_Name: bone_8
+    m_Guid: 0c7fb5b57713185438b4029804ee3400
+    m_Position: {x: -20.692791, y: -21.79787, z: 0}
+    m_Rotation: {x: 0, y: -0, z: -0.9400374, w: 0.34107128}
+    m_Length: 25.530985
+    m_ParentId: 2
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255488
+  - m_Name: bone_9
+    m_Guid: 17e3d4b06e38b4c4c83b4e55a1ba56cc
+    m_Position: {x: 25.53098, y: -1.6911146E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.30177823, w: 0.9533782}
+    m_Length: 27.359612
+    m_ParentId: 7
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286643968
+  - m_Name: bone_10
+    m_Guid: a4ef2fc8510024d4093fd5c61d4810c7
+    m_Position: {x: 27.3596, y: 2.5725185E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.2449616, w: 0.96953285}
+    m_Length: 24.760237
+    m_ParentId: 8
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294934528
+  - m_Name: bone_11
+    m_Guid: 02ebd6bd1cefee14f9e7c3082f234fc2
+    m_Position: {x: 0.0036516825, y: -17.446323, z: 0}
+    m_Rotation: {x: 0, y: -0, z: -0.9320688, w: 0.36228126}
+    m_Length: 60.36995
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901888
+  - m_Name: bone_12
+    m_Guid: c4c109ba44570cf4d9e0e9eaac416c1d
+    m_Position: {x: 60.36993, y: 1.1885381E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.52313286, w: 0.8522512}
+    m_Length: 63.047253
+    m_ParentId: 10
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286578943
+  - m_Name: bone_13
+    m_Guid: 063404ac08616b9469a981adbdd75503
+    m_Position: {x: 63.04727, y: -1.2288413E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.07566521, w: 0.9971333}
+    m_Length: 35.602386
+    m_ParentId: 11
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_14
+    m_Guid: 22731f6e35f49fc4f8ec0eab5dc295ed
+    m_Position: {x: -17.201328, y: 22.94246, z: 0}
+    m_Rotation: {x: 0, y: -0, z: -0.8620664, w: 0.5067954}
+    m_Length: 46.7567
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_15
+    m_Guid: 593af36e5f93a994cbdcd8f8c97dbf99
+    m_Position: {x: 46.756695, y: 1.7292805E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.57965, w: 0.8148656}
+    m_Length: 58.27964
+    m_ParentId: 13
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_16
+    m_Guid: 033422b06511c0a469bd86ac7c70aed9
+    m_Position: {x: 58.279636, y: 1.8661663E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.16479297, w: 0.98632824}
+    m_Length: 41.517
+    m_ParentId: 14
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760
+  - m_Name: bone_17
+    m_Guid: ba0b6e33ea557ac4e9aa20bfe5d88ad2
+    m_Position: {x: 55.703526, y: 45.55136, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.67460424, w: 0.7381797}
+    m_Length: 31.30572
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294902015
+  - m_Name: bone_18
+    m_Guid: c4f8771d7e6329a4cae98086d2f1324c
+    m_Position: {x: 59.39718, y: -77.78488, z: 0}
+    m_Rotation: {x: 0, y: -0, z: 0.73592913, w: 0.67705864}
+    m_Length: 20.994183
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_19
+    m_Guid: a9e29091d9dc13c43a06a1dc908042b5
+    m_Position: {x: 33.3692, y: 16.495468, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.006701649, w: 0.9999775}
+    m_Length: 17.687576
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255488
+  - m_Name: bone_20
+    m_Guid: d6702ab65b24f2347b718a93f7112a37
+    m_Position: {x: 34.704346, y: -59.899853, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.029997522, w: 0.99955}
+    m_Length: 16.33252
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286643968
+  - m_Name: bone_21
+    m_Guid: dc548fe02760e1e4fba6456933baff79
+    m_Position: {x: 126.01239, y: 71.01644, z: 0}
+    m_Rotation: {x: 0, y: -0, z: 0.9981071, w: 0.061500415}
+    m_Length: 29.922802
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294934528
+  - m_Name: bone_22
+    m_Guid: f709a6f6b73c37940bc3758bcc7e6ae6
+    m_Position: {x: 29.922792, y: -7.867925E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.056365564, w: 0.9984102}
+    m_Length: 30.16645
+    m_ParentId: 20
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901888
+  - m_Name: bone_23
+    m_Guid: 8ddfd1182ac224c4dad22a8f69474476
+    m_Position: {x: 30.166468, y: 1.6010474E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.008309753, w: 0.9999655}
+    m_Length: 27.360218
+    m_ParentId: 21
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286578943
+  - m_Name: bone_24
+    m_Guid: cd1a86d554508504da3bd411a44ddd30
+    m_Position: {x: 27.36019, y: -6.6408356E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.042749025, w: 0.99908584}
+    m_Length: 25.73451
+    m_ParentId: 22
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278223103
+  - m_Name: bone_25
+    m_Guid: ebfc2a239022445408cb3fe73cf705e7
+    m_Position: {x: 25.734518, y: 6.878554E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.06854615, w: 0.99764794}
+    m_Length: 22.225374
+    m_ParentId: 23
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_26
+    m_Guid: 4a07064d6665a834d8becb0874a0f56b
+    m_Position: {x: 22.225393, y: -1.7353586E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.14180899, w: 0.9898941}
+    m_Length: 21.476547
+    m_ParentId: 24
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_27
+    m_Guid: c9accbf83c0dece44b37f5eb6d1e0a6a
+    m_Position: {x: 131.34258, y: -65.66301, z: 0}
+    m_Rotation: {x: 0, y: -0, z: -0.9990066, w: 0.04456244}
+    m_Length: 35.79823
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760
+  - m_Name: bone_28
+    m_Guid: 51d2c0623e41fd141800b3fd65035135
+    m_Position: {x: 35.798206, y: -1.7495788E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.016717842, w: 0.9998603}
+    m_Length: 29.163301
+    m_ParentId: 26
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294902015
+  - m_Name: bone_29
+    m_Guid: 6dfe19d842d0c5a4c881fc7d4f98cb0b
+    m_Position: {x: 29.163298, y: 6.354546E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.026661677, w: 0.9996445}
+    m_Length: 26.26175
+    m_ParentId: 27
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_30
+    m_Guid: f7e847caf9af73c4c89c65f9d9ea4ae3
+    m_Position: {x: 26.26173, y: 1.7749044E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.04345669, w: 0.9990553}
+    m_Length: 25.146372
+    m_ParentId: 28
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_31
+    m_Guid: 04d15307242c99d42869543b9a210970
+    m_Position: {x: 25.146395, y: 3.4979883E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.055562776, w: 0.9984552}
+    m_Length: 28.819275
+    m_ParentId: 29
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286643968
+  - m_Name: bone_32
+    m_Guid: 02a3f53abf2c34147a07fd37b3c12ad0
+    m_Position: {x: -9.936151, y: -31.422596, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.10428907, w: 0.99454707}
+    m_Length: 23.848822
+    m_ParentId: 20
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294934528
+  - m_Name: bone_33
+    m_Guid: 7fb32d812db22f34b8cc1f19720cb1ba
+    m_Position: {x: 23.84881, y: 1.0277728E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.07614957, w: 0.9970964}
+    m_Length: 24.525257
+    m_ParentId: 31
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901888
+  - m_Name: bone_34
+    m_Guid: cb6d976c423193242a6fdadd08ea30b6
+    m_Position: {x: 24.52524, y: 7.887173E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.0556579, w: 0.9984499}
+    m_Length: 23.552803
+    m_ParentId: 32
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286578943
+  - m_Name: bone_35
+    m_Guid: a693d83ed264a90469dba905b452e979
+    m_Position: {x: 23.55279, y: -1.52766E-07, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.13970284, w: 0.9901935}
+    m_Length: 19.800444
+    m_ParentId: 33
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278223103
+  - m_Name: bone_36
+    m_Guid: 86f8fdb032831cc44905c2d34fdea611
+    m_Position: {x: 19.800446, y: -1.1851979E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.66474104, w: 0.7470739}
+    m_Length: 19.634476
+    m_ParentId: 34
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255488
+  - m_Name: bone_37
+    m_Guid: 11461e45f32ad634099833bc1119b610
+    m_Position: {x: -26.465488, y: -11.77022, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.17263989, w: 0.98498505}
+    m_Length: 32.25357
+    m_ParentId: 26
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_38
+    m_Guid: e26a555f37671254ba0b482e522f2166
+    m_Position: {x: 34.079716, y: -1.4011263, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.064059824, w: 0.9979461}
+    m_Length: 26.148819
+    m_ParentId: 36
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760
+  - m_Name: bone_39
+    m_Guid: a0e96079be5ed2243b099f6e5f390040
+    m_Position: {x: 26.148804, y: 8.322142E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.101049595, w: 0.9948814}
+    m_Length: 21.279692
+    m_ParentId: 37
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294902015
+  - m_Name: bone_40
+    m_Guid: ef1bbce46bc134a4d93deba89b10994e
+    m_Position: {x: 21.27964, y: -4.0451496E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.14369746, w: 0.9896217}
+    m_Length: 23.326954
+    m_ParentId: 38
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_41
+    m_Guid: adbc066885de0b046b20b446b3438a30
+    m_Position: {x: 23.32697, y: -9.445468E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.21949504, w: 0.97561365}
+    m_Length: 16.189585
+    m_ParentId: 39
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_42
+    m_Guid: 62c494d110f5db047a815a9d077c3f36
+    m_Position: {x: 16.189585, y: 2.086909E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.6210263, w: 0.7837897}
+    m_Length: 17.342009
+    m_ParentId: 40
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_43
+    m_Guid: 54ed503d1017456438757156879e0a14
+    m_Position: {x: 120.545296, y: 45.739674, z: 0}
+    m_Rotation: {x: 0, y: -0, z: -0.9997994, w: 0.02003126}
+    m_Length: 41.87319
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294934528
+  - m_Name: bone_44
+    m_Guid: 584ec027dbef2b7438f03918beef6b19
+    m_Position: {x: 41.873215, y: -7.716011E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.038662966, w: 0.9992523}
+    m_Length: 43.6334
+    m_ParentId: 42
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901888
+  - m_Name: bone_45
+    m_Guid: bdeab667e610f8144ad82c19f988be1f
+    m_Position: {x: 43.633415, y: -1.5872354E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.037703726, w: 0.999289}
+    m_Length: 32.132523
+    m_ParentId: 43
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286578943
+  - m_Name: bone_46
+    m_Guid: 8c4e29f9aa931924aaede7e1280276f2
+    m_Position: {x: 32.132492, y: -1.2986511E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.37431252, w: 0.9273026}
+    m_Length: 32.60912
+    m_ParentId: 44
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278223103
+  - m_Name: bone_47
+    m_Guid: f4af3263f6e29184a957bd40598960f1
+    m_Position: {x: 121.213936, y: -41.920208, z: 0}
+    m_Rotation: {x: 0, y: -0, z: -0.9997646, w: 0.021697562}
+    m_Length: 33.50025
+    m_ParentId: 3
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255488
+  - m_Name: bone_48
+    m_Guid: 251e101d41ef5f44ea3024ce3f33e973
+    m_Position: {x: 33.500263, y: -1.1601732E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.1032227, w: 0.9946583}
+    m_Length: 37.784363
+    m_ParentId: 46
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286643968
+  - m_Name: bone_49
+    m_Guid: 3154f5cd2bdf45644a12e9f88d6e2a92
+    m_Position: {x: 37.784367, y: 2.0804757E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.080087066, w: 0.9967879}
+    m_Length: 31.307627
+    m_ParentId: 47
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760
+  - m_Name: bone_50
+    m_Guid: a8d6fb4d705de6d4c903f5a58578ca2d
+    m_Position: {x: 31.307615, y: -2.0650128E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.09442901, w: 0.9955317}
+    m_Length: 41.190174
+    m_ParentId: 48
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294902015
+  - m_Name: bone_51
+    m_Guid: b28f1a73257a79648ab5d854ef58dc10
+    m_Position: {x: -34.33336, y: 21.114775, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.020096054, w: 0.99979806}
+    m_Length: 31.307163
+    m_ParentId: 42
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_52
+    m_Guid: bcf1fb8a91f703945a5e7c048b8fe552
+    m_Position: {x: 31.307178, y: 2.2652173E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.07586451, w: 0.9971182}
+    m_Length: 27.371666
+    m_ParentId: 50
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_53
+    m_Guid: 5071f5e7c2fe7d34ea84a69890fd8b46
+    m_Position: {x: 27.371674, y: -1.1029321E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.12337275, w: 0.9923605}
+    m_Length: 22.970085
+    m_ParentId: 51
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_54
+    m_Guid: b8a8c51a55e5a95408e0e376818c6757
+    m_Position: {x: 15.399461, y: -36.045395, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.11261953, w: 0.9936382}
+    m_Length: 26.065239
+    m_ParentId: 50
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_55
+    m_Guid: b69e213425cb26347a302fb43321620d
+    m_Position: {x: 26.065212, y: 2.1412484E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.21676992, w: 0.97622275}
+    m_Length: 34.126804
+    m_ParentId: 53
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901888
+  - m_Name: bone_56
+    m_Guid: 36ad9f33bcf61c147ab7d89d58ce4243
+    m_Position: {x: 47.463795, y: 51.126923, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.218432, w: 0.9758522}
+    m_Length: 16.48523
+    m_ParentId: 50
+    m_Color:
+      serializedVersion: 2
+      rgba: 4286578943
+  - m_Name: bone_57
+    m_Guid: 85ddde06adf46b04db4f8daff8f0f107
+    m_Position: {x: 16.485222, y: 3.276934E-06, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.55755323, w: 0.83014125}
+    m_Length: 12.294327
+    m_ParentId: 55
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278223103

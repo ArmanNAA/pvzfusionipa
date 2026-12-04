@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad7f91eca7ad01001ddbc951cab2fb7, type: 3}
+  m_Name: 装饰_大树
+  m_EditorClassIdentifier:
+  variants:
+  - {fileID: 21300000, guid: aed0140016997d94d8301b5efd8272b3, type: 2}
+  - {fileID: 21300000, guid: 0701112a38fcaf44790548ed61568814, type: 2}
+  - {fileID: 21300000, guid: c37ea2edc3fe2384daa0f761b6168186, type: 2}
+  contentHeightPx:
+  - 986
+  - 997
+  - 846
+  contentBottomPx:
+  - 17
+  - 14
+  - 86
+  targetHeight: 4.4
+  sinkY: 0.1
+  allowFlip: 1
+  scaleJitter: 0.12

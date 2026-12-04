@@ -1,0 +1,78 @@
+﻿{
+    "level": 1199,
+    "sceneType": 6,
+    "maxWave": 30,
+    "zombiesToAppear": [
+        0,
+        8,
+        21,
+        24,
+        30,
+        33,
+        50,
+        52,
+        72,
+        114,
+        109
+    ],
+    "prePlant": [
+        {
+            "thePlantType":1199,
+            "theColumn":6,
+            "theRow":1
+        },
+        {
+            "thePlantType":1199,
+            "theColumn":6,
+            "theRow":4
+        },
+        {
+            "thePlantType":1324,
+            "theColumn":6,
+            "theRow":0
+        },
+        {
+            "thePlantType":1324,
+            "theColumn":6,
+            "theRow":1
+        },
+        {
+            "thePlantType":1324,
+            "theColumn":6,
+            "theRow":2
+        },
+        {
+            "thePlantType":1324,
+            "theColumn":6,
+            "theRow":3
+        },
+        {
+            "thePlantType":1324,    
+            "theColumn":6,
+            "theRow":4
+        },
+        {
+            "thePlantType":1324,
+            "theColumn":6,
+            "theRow":5
+        }
+    ],
+    "usePlant": [
+        16,
+        1236,
+        18,18,18,
+        11,
+        1161,
+        14
+    ],
+    "convay": true,
+    "convayTimer": 4.5,
+    "gloveCD": 10,
+    "tips": "被余烬树桩点燃的豌豆会施加余烬状态\n余烬僵尸死亡时，会为周围的余烬树桩充能、毁灭坚果回血\n这种余烬火焰豌豆的溅射无衰减、无视二类防具",
+    "zombieHealthMultiplier": 1.0,
+    "zombieSpeedAdder": 0.0,
+    "nextWaveInterval": 20.0,
+    "firstWaveCountdown": 20.0,
+    "levelType": 0,
+    "levelNumber": 0
+}

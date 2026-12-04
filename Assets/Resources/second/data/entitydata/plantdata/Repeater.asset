@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: Repeater
+  m_EditorClassIdentifier:
+  thePlantType: 1018
+  displayName: 双发射手
+  almanacDescription: 一轮射击可以发射2发豌豆
+  cd: 7.5
+  cost: 200
+  entityComponents:
+  - rid: 8364240269216841928
+  - rid: 8364240269216841929
+  - rid: 8364240269216841930
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240269216841928
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 0
+    - rid: 8364240269216841929
+      type: {class: ShootComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        shootSound: 6
+        bulletType: 0
+        shootDamage: 20
+        speedMultiplier: 1
+        shootInterval: 1.5
+        shootTimer: 0
+        bulletSpeed: 6
+        manualCooldown: 0
+        bulletType2: 0
+        damageMultiplier: 1
+    - rid: 8364240269216841930
+      type: {class: EnermyDetectComponent, ns: NewPVZ, asm: NewPVZ}
+      data: {}

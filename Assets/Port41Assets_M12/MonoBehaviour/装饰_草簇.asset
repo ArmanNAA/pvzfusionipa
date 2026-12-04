@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ad7f91eca7ad01001ddbc951cab2fb7, type: 3}
+  m_Name: 装饰_草簇
+  m_EditorClassIdentifier:
+  variants:
+  - {fileID: 21300000, guid: a57f9537b3c09554aa1676fde843657d, type: 2}
+  - {fileID: 21300000, guid: 26788b22ab7d9ba489714453ad5daadd, type: 2}
+  - {fileID: 21300000, guid: 448a6184b5ea5b14f8c39223b5e4f935, type: 2}
+  contentHeightPx:
+  - 568
+  - 751
+  - 569
+  contentBottomPx:
+  - 228
+  - 135
+  - 230
+  targetHeight: 0.85
+  sinkY: 0.1
+  allowFlip: 1
+  scaleJitter: 0.12

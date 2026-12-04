@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a74e33789cb9f6e9f4975f247fa660f, type: 3}
+  m_Name: SunMine
+  m_EditorClassIdentifier:
+  thePlantType: 1008
+  displayName: 阳光土豆雷
+  almanacDescription: 爆炸后掉落100阳光
+  cd: 30
+  cost: 75
+  entityComponents:
+  - rid: 8364240269216842450
+  - rid: 8364240269216842451
+  - rid: 8364240269216842452
+  - rid: 8364240269216842453
+  - rid: 8364240269216842454
+  conditionalComponents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8364240269216842450
+      type: {class: HealthComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        currentHealth: 300
+        unbreakable: 0
+    - rid: 8364240269216842451
+      type: {class: DamageComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        attackDamage: 1800
+    - rid: 8364240269216842452
+      type: {class: ExplosionComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        radius: 0.5
+        rowRadius: 0
+        fallbackDelay: 0.75
+        manualTrigger: 1
+        shotDamageMultiplier: 0
+    - rid: 8364240269216842453
+      type: {class: DropSunOnExplosionComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        sunCount: 4
+        sunValue: 25
+    - rid: 8364240269216842454
+      type: {class: PotatoMineComponent, ns: NewPVZ, asm: NewPVZ}
+      data:
+        armingDelay: 0
+        startsArmed: 1

@@ -1,0 +1,23 @@
+public enum FunctionCardType
+{
+	Default = 0,
+	Extract_single = 1,
+	Extract_ten = 2,
+	BuyStep = 3,
+	PlayerExtractBuff = 4,
+	PlayerUpgrade = 5,
+	BuyExperience = 6,
+	RefreshStore = 7,
+	LockStore = 8,
+	StartBattle = 9,
+	ElementChaosCard = 10,
+	ElementUpgradeCard = 11,
+	ElementDefenceCard = 12,
+	ElementBuffCard = 13,
+	StarDamageCard = 14,
+	StarHealthCard = 15,
+	RandomPlacePlantCard = 16,
+	RandomPlaceZombieCard = 17,
+	ActionCard = 18,
+	InfoCard = 19,
+}

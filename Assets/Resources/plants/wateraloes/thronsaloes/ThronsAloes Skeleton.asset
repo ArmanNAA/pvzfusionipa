@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec8da9418a6bf493e93ef4c7b7575847, type: 3}
+  m_Name: ThronsAloes Skeleton
+  m_EditorClassIdentifier:
+  m_SpriteBones:
+  - m_Name: bone_1
+    m_Guid: f7a2bee160353e84dadcae77fde70f4d
+    m_Position: {x: 494.08572, y: 137.96155, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.73425865, w: 0.6788699}
+    m_Length: 241.77864
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278190335
+  - m_Name: bone_2
+    m_Guid: b84f5718faa28504cb15d5de477e01b0
+    m_Position: {x: 241.77866, y: -2.4517338E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.21878143, w: 0.97577393}
+    m_Length: 183.58203
+    m_ParentId: 0
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255615
+  - m_Name: bone_3
+    m_Guid: ff178a6dcccdb7843a1dca1cb946217a
+    m_Position: {x: 183.58202, y: -5.0403265E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.3499009, w: 0.9367867}
+    m_Length: 161.439
+    m_ParentId: 1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4278255360
+  - m_Name: bone_4
+    m_Guid: eb32533c84441bc46bd1f43f15fc1bc0
+    m_Position: {x: 161.439, y: -2.6318943E-05, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.31896973, w: 0.94776493}
+    m_Length: 106.778755
+    m_ParentId: 2
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294967040
+  - m_Name: bone_5
+    m_Guid: 6ce7e4b3615d71c428889c54a177612a
+    m_Position: {x: 107.131966, y: 512.96313, z: 0}
+    m_Rotation: {x: 0, y: 0, z: -0.8323728, w: 0.5542162}
+    m_Length: 131.7046
+    m_ParentId: -1
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294901760
+  - m_Name: bone_6
+    m_Guid: f8ed5db92335ec24e8359cfe4810e212
+    m_Position: {x: 131.70462, y: 2.7236456E-07, z: 0}
+    m_Rotation: {x: 0, y: 0, z: 0.35873872, w: 0.933438}
+    m_Length: 136.71436
+    m_ParentId: 4
+    m_Color:
+      serializedVersion: 2
+      rgba: 4294902015
