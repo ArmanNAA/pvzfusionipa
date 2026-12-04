@@ -17,11 +17,11 @@ jobs:
     name: Export iOS Xcode Project (Unity 2022.3.62f1)
     runs-on: ubuntu-latest
     steps:
-      - name: Free disk space and add 12 GB swap (prevents IL2CPP OOM exit 137)
+      - name: Free disk space and add 8 GB swap (prevents IL2CPP OOM exit 137)
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/.ghcup
           sudo swapoff -a || true
-          sudo fallocate -l 12G /swapfile
+          sudo fallocate -l 8G /swapfile
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
@@ -54,7 +54,7 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
           PORT41_IOS_BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.pvzfusion.en.ios' }}
           PORT41_IOS_PRODUCT_NAME: ${{ github.event.inputs.product_name || 'PvZ Fusion EN' }}
-          PORT41_IOS_EXPORT_PATH: ${{ github.workspace }}/XcodeExport
+          PORT41_IOS_EXPORT_PATH: /github/workspace/XcodeExport
         with:
           unityVersion: 2022.3.62f1
           targetPlatform: iOS
@@ -68,9 +68,12 @@ jobs:
           path: Library
           key: ${{ steps.cache-library.outputs.cache-primary-key }}
 
-      - name: Package Xcode export for macOS job
+      - name: Reclaim swap space and package Xcode export for macOS job
         run: |
-          tar -cf XcodeExport.tar -C XcodeExport .
+          sudo swapoff /swapfile || true
+          sudo rm -f /swapfile
+          ls -la XcodeExport
+          sudo tar -cf XcodeExport.tar -C XcodeExport .
           ls -lh XcodeExport.tar
 
       - name: Upload Xcode export artifact
