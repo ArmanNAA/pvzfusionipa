@@ -17,9 +17,15 @@ jobs:
     name: Export iOS Xcode Project (Unity 2022.3.62f1)
     runs-on: ubuntu-latest
     steps:
-      - name: Free disk space on Ubuntu runner
+      - name: Free disk space and add 12 GB swap (prevents IL2CPP OOM exit 137)
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo swapoff -a || true
+          sudo fallocate -l 12G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
           df -h
 
       - name: Checkout repository (with Git LFS)
@@ -31,8 +37,9 @@ jobs:
         run: |
           ls -lh Assets/StreamingAssets/MaLiang/ViT_B32_Visual.mlmodelc/weights/weight.bin
 
-      - name: Cache Unity Library
-        uses: actions/cache@v4
+      - name: Restore Unity Library cache
+        id: cache-library
+        uses: actions/cache/restore@v4
         with:
           path: Library
           key: Library-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
@@ -53,6 +60,13 @@ jobs:
           targetPlatform: iOS
           buildMethod: IOSPortBuilder.PerformIOSBuild
           customParameters: -nographics
+
+      - name: Save Unity Library cache (even on failure)
+        if: always() && steps.cache-library.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: Library
+          key: ${{ steps.cache-library.outputs.cache-primary-key }}
 
       - name: Package Xcode export for macOS job
         run: |
