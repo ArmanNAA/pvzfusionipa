@@ -88,6 +88,8 @@ public static class IOSPortBuilder
         document.ReadFromFile(plistPath);
         document.root.SetBoolean(ProMotionPlistKey, true);
         document.root.SetBoolean("UIRequiresFullScreen", true);
+        document.root.SetBoolean("UIFileSharingEnabled", true);
+        document.root.SetBoolean("LSSupportsOpeningDocumentsInPlace", true);
         document.WriteToFile(plistPath);
     }
 
