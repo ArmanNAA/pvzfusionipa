@@ -19,6 +19,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
     private static readonly Regex LegacyUnsupportedTag = new Regex(
         @"</?(size|align|alpha|line-height|voffset|font|mark|cspace|mspace|indent|margin|pos|sprite|lowercase|uppercase|smallcaps|s|u|sup|sub|nobr|width|rotate|style|link|gradient|page)(=[^>]*)?>",
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex SizeTag = new Regex(@"</?size(=[^>]*)?>", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex AnyTag = new Regex(@"<[^>]*>", RegexOptions.Compiled);
 
     private readonly Dictionary<int, string> lastTextById = new Dictionary<int, string>();
@@ -151,6 +152,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
                 }
                 if (translated != current)
                 {
+                    translated = StripSizeTagIfShortUi(translated);
                     t.text = translated;
                     FitTranslatedTmpText(t, current, translated);
                     lastTextById[id] = translated;
@@ -201,11 +203,25 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
     private static string TranslateContextual(Component label, string current)
     {
         string trimmed = current.Trim();
-        if (trimmed == "关闭" && label != null && IsActionButtonLabel(label))
+        if (label != null && IsActionButtonLabel(label))
         {
-            return "Close";
+            if (trimmed == "关闭") return "Close";
+            if (trimmed == "开启") return "Open";
         }
         return EnglishLocalizationManager.Translate(current);
+    }
+
+    private static string StripSizeTagIfShortUi(string text)
+    {
+        if (string.IsNullOrEmpty(text) || text.IndexOf("size", System.StringComparison.OrdinalIgnoreCase) < 0)
+            return text;
+        string plain = AnyTag.Replace(text, string.Empty).Trim();
+        // Strip PC-tuned <size=...> tags from short UI labels so TMP auto-sizing can fit iOS buttons cleanly.
+        if (plain.Length <= 48 && plain.IndexOf('\n') < 0)
+        {
+            return SizeTag.Replace(text, string.Empty);
+        }
+        return text;
     }
 
     private static bool IsActionButtonLabel(Component label)
