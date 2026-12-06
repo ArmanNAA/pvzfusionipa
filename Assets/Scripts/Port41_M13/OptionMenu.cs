@@ -110,9 +110,11 @@ public class OptionMenu : BaseMenu
     {
         InGameText.EnsureToastHost();
         var config = GameAPP.config;
-        Bind(strongUltiZombieInRandom, config.strongUltiZombieInRandom, value => config.strongUltiZombieInRandom = value);
-        Bind(leaderInRandom, config.leaderInRandom, value => config.leaderInRandom = value);
-        Bind(levelZombieInRandom, config.levelZombieInRandom, value => config.levelZombieInRandom = value);
+        // Hide toggles whose GameConfig flags are currently unused by the gameplay codebase.
+        HideUnwiredToggle(strongUltiZombieInRandom);
+        HideUnwiredToggle(leaderInRandom);
+        HideUnwiredToggle(levelZombieInRandom);
+        HideUnwiredToggle(disableSolarStarEffect);
         Bind(enableBossHealthSlider, config.enableBossHealthSlider, value => config.enableBossHealthSlider = value);
         Bind(autoEnterGame, config.autoEnterGame, value => config.autoEnterGame = value);
         Bind(easyTravel, config.easyTravel, value => config.easyTravel = value);
@@ -123,7 +125,6 @@ public class OptionMenu : BaseMenu
         Bind(wheatColor, config.wheatColor, value => config.wheatColor = value);
         Bind(disablePreSelectInAdv, config.disablePreSelectInAdv, value => config.disablePreSelectInAdv = value);
         Bind(distablexplodeFlash, config.distablexplodeFlash, value => config.distablexplodeFlash = value);
-        Bind(disableSolarStarEffect, config.disableSolarStarEffect, value => config.disableSolarStarEffect = value);
         Bind(disableHealthToData, config.disableHealthToData, value => config.disableHealthToData = value);
         Bind(showBulletDamage, config.showBulletDamage, value => config.showBulletDamage = value);
         Bind(disableScreenShake, config.disableScreenShake, value => config.disableScreenShake = value);
@@ -210,6 +211,11 @@ public class OptionMenu : BaseMenu
                 return;
             }
         }
+    }
+
+    private static void HideUnwiredToggle(Toggle view)
+    {
+        if (view != null) view.gameObject.SetActive(false);
     }
 
     private static void Bind(Toggle view, bool state, UnityAction<bool> set)

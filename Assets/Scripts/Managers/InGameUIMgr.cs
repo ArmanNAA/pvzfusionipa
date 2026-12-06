@@ -573,8 +573,8 @@ public class InGameUIMgr : MonoBehaviour
 
 	private void RefreshChangeGlove(Board board, bool showGlove)
 	{
-		SetActive(authoredHud.ChangeGlove, board != null && board.boardTag.isGloveZombie
-			&& showGlove && GameAPP.theGameStatus == 0);
+		bool allowZombieGlove = board != null && !board.isIZ && !board.boardTag.isBejeweled && !board.boardTag.isGarden;
+		SetActive(authoredHud.ChangeGlove, allowZombieGlove && showGlove && GameAPP.theGameStatus == 0);
 	}
 
 	// The last two entries of the legacy 16-slot array have no seed holder.

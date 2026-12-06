@@ -241,11 +241,12 @@ public sealed class BoardViewportController : MonoBehaviour
         bool rhythmStage = board != null && board.GetComponentInChildren<RhythmGame.RhythmGameManager>(false) != null;
         // Billiard's table collision area extends past the lawn artwork.
         bool fitsLawnArtwork = UsesStandardBattleFrame(board) || board.SceneLayout.Type == SceneType.BilliardBallDay;
+        float battleHalfHeight = IOSDisplayAdapter.EffectiveBattleOrthoSize;
         var nextLayout = rhythmStage
             ? new Layout(7f, -1f, new Vector2(6f, 6f), 14f * pixels.width / Mathf.Max(1f, pixels.height))
             : letterbox && fitsLawnArtwork
-            ? new Layout(IOSDisplayAdapter.BattleOrthoSize, 0f, Vector2.one * StandardBattleCenterX,
-                2f * IOSDisplayAdapter.BattleOrthoSize * IOSDisplayAdapter.TargetAspect)
+            ? new Layout(battleHalfHeight, 0f, Vector2.one * StandardBattleCenterX,
+                2f * battleHalfHeight * IOSDisplayAdapter.TargetAspect)
             : ComputeLayout(bounds, pixels, safe, horizontalPan, letterbox ? SpecialBoardMinimumHalfHeight : 5f);
         if (captureCount > 0 && (lastPixelRect != pixels || lastSafeArea != safeArea || lastLetterbox != letterbox
             || currentLayout.WorldWidth != nextLayout.WorldWidth
@@ -258,10 +259,14 @@ public sealed class BoardViewportController : MonoBehaviour
         layoutValid = true;
         view.orthographicSize = currentLayout.HalfHeight;
         targetX = ClampCenterX(targetX, currentLayout, false);
-        Vector3 position = view.transform.position;
-        position.x = targetX;
-        position.y = currentLayout.CenterY;
-        view.transform.position = position;
+        // Preserve InitBoard's intro / seed-selection camera pan so preview zombies stay visible.
+        if (GameAPP.theGameStatus != 2 && GameAPP.theGameStatus != 3)
+        {
+            Vector3 position = view.transform.position;
+            position.x = targetX;
+            position.y = currentLayout.CenterY;
+            view.transform.position = position;
+        }
     }
 
     private void ReadPan(Layout layout)

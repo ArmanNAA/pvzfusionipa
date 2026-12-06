@@ -33,7 +33,7 @@ public partial class InitBoard : MonoBehaviour
 		_readySetPlantStarted = false;
 		Camera camera = Camera.main;
 		if (IOSDisplayAdapter.UsesLetterbox && camera.orthographic && BoardViewportController.UsesStandardBattleFrame(board))
-			camera.orthographicSize = IOSDisplayAdapter.BattleOrthoSize;
+			camera.orthographicSize = IOSDisplayAdapter.EffectiveBattleOrthoSize;
 		bool hasBattleFrame = BoardViewportController.TryGetBattleCameraPosition(camera, out var frame);
 		if (board.isIZ)
 		{
@@ -142,8 +142,10 @@ public partial class InitBoard : MonoBehaviour
 			hud.Bottom.SetActive(true);
 		}
 		Camera camera = Camera.main;
+		// Pan right to x=5 so the preview zombies spawned at x=9.5..12.5 are visible during seed selection.
 		Vector3 endPos = BoardViewportController.TryGetBattleCameraPosition(camera, out var frame)
-			? frame : new Vector3(5f, camera.transform.position.y, camera.transform.position.z);
+			? new Vector3(Mathf.Max(5f, frame.x + 4f), frame.y, camera.transform.position.z)
+			: new Vector3(5f, camera.transform.position.y, camera.transform.position.z);
 		float speed = 5f;
 		StartCoroutine(MoveObject(endPos, speed, "right", Camera.main.gameObject));
 	}

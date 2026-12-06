@@ -27,12 +27,6 @@ public class PolevaulterZombie : Zombie
 		}
 	}
 
-	protected override void FixedUpdate()
-	{
-		base.FixedUpdate();
-		OnFixedUpdate();
-	}
-
 	protected override void OnTriggerStay2D(Collider2D collision)
 	{
 		if (polevaulterStatus == (int)PolStatus.walk)
@@ -197,6 +191,7 @@ public class PolevaulterZombie : Zombie
 
 	protected override void OnFixedUpdate()
 	{
+		base.OnFixedUpdate();
 		if (GameAPP.theGameStatus != 0)
 		{
 			return;

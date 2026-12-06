@@ -281,12 +281,13 @@ public class InGameUI : BaseMenu
         var view = Camera.main;
         if (GameAPP.theGameStatus != 0 || board != Board.Instance
             || !BoardViewportController.UsesStandardBattleFrame(board) || view == null) return;
-        view.orthographicSize = Mathf.Approximately(view.orthographicSize, IOSDisplayAdapter.BattleOrthoSize)
-            ? 6f : IOSDisplayAdapter.BattleOrthoSize;
+        float defaultSize = IOSDisplayAdapter.EffectiveBattleOrthoSize;
+        view.orthographicSize = Mathf.Approximately(view.orthographicSize, defaultSize)
+            ? 6f : defaultSize;
     }
     public void OnChangeGloveButtonClick()
     {
-        if (GameAPP.theGameStatus != 0 || board == null || !board.boardTag.isGloveZombie
+        if (GameAPP.theGameStatus != 0 || board == null || board.isIZ || board.boardTag.isBejeweled || board.boardTag.isGarden
             || board.theInGameUI != gameObject || GloveBank == null || !GloveBank.activeInHierarchy) return;
         var mgr = GloveBank.GetComponentInChildren<GloveMgr>(true);
         var held = Mouse.Instance?.theItemOnMouse;

@@ -10,7 +10,19 @@ public class IOSDisplayAdapter : MonoBehaviour
 {
 	private const float BaseOrthoSize = 5f;
 	public const float TargetAspect = 16f / 9f;
-	internal const float BattleOrthoSize = 5.0f;
+	internal const float BattleOrthoSize = 4.7f;
+
+	internal static float EffectiveBattleOrthoSize
+	{
+		get
+		{
+			if (GameAPP.config != null && GameAPP.config.cameraSize >= 4.2f && GameAPP.config.cameraSize <= 7.0f)
+			{
+				return GameAPP.config.cameraSize;
+			}
+			return BattleOrthoSize;
+		}
+	}
 	internal static readonly Vector2 AuthoredResolution = new Vector2(1920f, 1080f);
 	private static readonly Rect FullViewport = new Rect(0, 0, 1, 1);
 
@@ -306,9 +318,8 @@ public class IOSDisplayAdapter : MonoBehaviour
 			if (view.orthographic &&
 				(!view.TryGetComponent<BoardViewportController>(out var tracked) || !tracked.IsTrackingLayout))
 			{
-				bool keepConfiguredSize = GameAPP.board == null && Board.Instance == null
-					&& GameAPP.config != null && GameAPP.config.cameraSize >= 5f;
-				view.orthographicSize = keepConfiguredSize ? GameAPP.config.cameraSize : BattleOrthoSize;
+				bool hasConfiguredSize = GameAPP.config != null && GameAPP.config.cameraSize >= 4.2f && GameAPP.config.cameraSize <= 7.0f;
+				view.orthographicSize = hasConfiguredSize ? GameAPP.config.cameraSize : BattleOrthoSize;
 			}
 			SetClearCamera(view);
 			SetLetterboxCanvas(GameAPP.canvas);

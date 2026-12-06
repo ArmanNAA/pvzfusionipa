@@ -25,13 +25,18 @@ public class OptionBtn : UIBtn, IPointerClickHandler, IPointerUpHandler
         base.Awake();
         if (optionType == 0 && Application.isMobilePlatform)
         {
-            foreach (var label in GetComponentsInChildren<TextMeshProUGUI>(true))
-                label.text = "已自动适配全屏";
+            gameObject.SetActive(false);
+            return;
+        }
+        if (optionType > 4)
+        {
+            gameObject.SetActive(false);
+            return;
         }
         else if (optionType == 4)
         {
-            float sz = Camera.main != null ? Camera.main.orthographicSize : (GameAPP.config != null && GameAPP.config.cameraSize > 0f ? GameAPP.config.cameraSize : 5f);
-            SetChildZeroText($"当前大小：{Mathf.RoundToInt(sz)}");
+            float sz = IOSDisplayAdapter.EffectiveBattleOrthoSize;
+            SetChildZeroText($"Size: {sz:0.#}");
         }
         else if (optionType == 1 || optionType == 2 || optionType == 3)
         {
@@ -137,13 +142,13 @@ public class OptionBtn : UIBtn, IPointerClickHandler, IPointerUpHandler
     private void AdjustCameraSize()
     {
         Camera cam = Camera.main;
-        float current = cam != null ? cam.orthographicSize : (GameAPP.config != null && GameAPP.config.cameraSize > 0f ? GameAPP.config.cameraSize : 5f);
-        float next = current < 5.5f ? 6f : (current < 6.5f ? 7f : 5f);
-        if (cam != null) cam.orthographicSize = next;
+        float current = IOSDisplayAdapter.EffectiveBattleOrthoSize;
+        float next = current < 4.75f ? 5.0f : (current < 5.25f ? 5.5f : (current < 5.75f ? 6.0f : 4.5f));
         if (GameAPP.config != null) GameAPP.config.cameraSize = next;
-        int rounded = Mathf.RoundToInt(next);
-        SetChildZeroText($"当前大小：{rounded}");
-        ShowSaveResult(SaveInfo.Instance?.TrySavePlayerData() == true, $"当前相机大小：{rounded}");
+        if (cam != null) cam.orthographicSize = next;
+        if (Board.Instance != null) BoardViewportController.RefreshModeFraming(Board.Instance);
+        SetChildZeroText($"Size: {next:0.#}");
+        ShowSaveResult(SaveInfo.Instance?.TrySavePlayerData() == true, $"Camera Size: {next:0.#}");
     }
 
     private bool UnlockAdventureProgress()

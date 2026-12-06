@@ -144,7 +144,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
 
             if (EnglishLocalizationManager.ContainsCjk(current) || EnglishLocalizationManager.IsLevelName(current))
             {
-                string translated = EnglishLocalizationManager.Translate(current);
+                string translated = TranslateContextual(t, current);
                 if (translated != current && !t.richText)
                 {
                     translated = AnyTag.Replace(translated, string.Empty);
@@ -152,6 +152,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
                 if (translated != current)
                 {
                     t.text = translated;
+                    FitTranslatedTmpText(t, current, translated);
                     lastTextById[id] = translated;
                     sourceTextById[id] = current;
                     continue;
@@ -177,7 +178,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
 
             if (EnglishLocalizationManager.ContainsCjk(current) || EnglishLocalizationManager.IsLevelName(current))
             {
-                string translated = EnglishLocalizationManager.Translate(current);
+                string translated = TranslateContextual(t, current);
                 if (translated != current)
                 {
                     translated = t.supportRichText
@@ -195,6 +196,59 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
             lastTextById[id] = current;
         }
 
+    }
+
+    private static string TranslateContextual(Component label, string current)
+    {
+        string trimmed = current.Trim();
+        if (trimmed == "关闭" && label != null && IsActionButtonLabel(label))
+        {
+            return "Close";
+        }
+        return EnglishLocalizationManager.Translate(current);
+    }
+
+    private static bool IsActionButtonLabel(Component label)
+    {
+        if (label.GetComponentInParent<Toggle>() != null)
+        {
+            return false;
+        }
+        if (label.GetComponentInParent<Button>() != null
+            || label.GetComponentInParent<UIButton>() != null
+            || label.GetComponentInParent<UIBtn>() != null
+            || label.GetComponentInParent<NormalBtn>() != null)
+        {
+            return true;
+        }
+        string n = label.gameObject.name;
+        string p = label.transform.parent != null ? label.transform.parent.name : string.Empty;
+        return n.IndexOf("Close", System.StringComparison.OrdinalIgnoreCase) >= 0
+            || p.IndexOf("Close", System.StringComparison.OrdinalIgnoreCase) >= 0
+            || p.IndexOf("Cancel", System.StringComparison.OrdinalIgnoreCase) >= 0
+            || p.IndexOf("Exit", System.StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    private static void FitTranslatedTmpText(TMP_Text t, string source, string translated)
+    {
+        if (t == null || string.IsNullOrEmpty(translated)) return;
+        string plain = AnyTag.Replace(translated, string.Empty).Trim();
+        if (plain.Length == 0 || plain.Length > 48 || plain.IndexOf('\n') >= 0) return;
+
+        bool isSingleWord = plain.IndexOf(' ') < 0;
+        bool isAlmanacHeader = plain.IndexOf("Almanac", System.StringComparison.OrdinalIgnoreCase) >= 0;
+        if (!t.enableAutoSizing && (plain.Length > source.Length || isAlmanacHeader))
+        {
+            float maxSize = t.fontSize > 0f ? t.fontSize : 24f;
+            t.enableAutoSizing = true;
+            t.fontSizeMax = maxSize;
+            t.fontSizeMin = Mathf.Max(8f, maxSize * (isAlmanacHeader ? 0.35f : 0.45f));
+        }
+        if (isSingleWord || isAlmanacHeader)
+        {
+            t.enableWordWrapping = false;
+            t.overflowMode = TextOverflowModes.Overflow;
+        }
     }
 
     private void TranslateSprites()
@@ -275,11 +329,25 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
             }
         }
 
+        if (sourceTex.width <= 0 || sourceTex.height <= 0 || replacementTex.width <= 0 || replacementTex.height <= 0)
+        {
+            spriteCache[originalId] = null;
+            return null;
+        }
+        float srcAspect = (float)sourceTex.width / sourceTex.height;
+        float repAspect = (float)replacementTex.width / replacementTex.height;
+        float aspectRatioDiff = srcAspect > repAspect ? srcAspect / repAspect : repAspect / srcAspect;
+        if (aspectRatioDiff > 1.35f)
+        {
+            spriteCache[originalId] = null;
+            return null;
+        }
+
         // Map the original sprite's rect (which may be trimmed or be one cell of an atlas)
         // onto the replacement texture. The English textures are drawn at the same layout as
         // the originals, so a proportional mapping keeps every sub-sprite in place.
-        float scaleX = sourceTex.width > 0 ? (float)replacementTex.width / sourceTex.width : 1f;
-        float scaleY = sourceTex.height > 0 ? (float)replacementTex.height / sourceTex.height : 1f;
+        float scaleX = (float)replacementTex.width / sourceTex.width;
+        float scaleY = (float)replacementTex.height / sourceTex.height;
 
         Rect origRect = original.rect;
         float x = Mathf.Clamp(origRect.x * scaleX, 0f, replacementTex.width);
