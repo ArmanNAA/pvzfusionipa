@@ -249,16 +249,52 @@ public class InGameUIMgr : MonoBehaviour
 				GameAPP.lastCards.Add(new GameAPP.LastCards { theSeedType = card.theSeedType, isExtra = card.isExtra });
 	}
 
+	private bool previewingLawn;
+
 	private void PreviewLawn()
 	{
-		if (GameAPP.theGameStatus == 3) StartCoroutine(PreviewLawnBriefly());
+		if (GameAPP.theGameStatus == 3 && !previewingLawn) StartCoroutine(PreviewLawnBriefly());
 	}
 
 	private IEnumerator PreviewLawnBriefly()
 	{
+		previewingLawn = true;
 		Bottom.SetActive(false);
+		Camera cam = Camera.main;
+		Vector3 savedPos = cam != null ? cam.transform.position : Vector3.zero;
+		Vector3 lawnPos = cam != null && BoardViewportController.TryGetBattleCameraPosition(cam, out var frame)
+			? new Vector3(frame.x, frame.y, savedPos.z)
+			: new Vector3(0f, savedPos.y, savedPos.z);
+
+		if (cam != null && Vector3.Distance(savedPos, lawnPos) > 0.05f)
+		{
+			float t = 0f;
+			while (t < 0.35f && GameAPP.theGameStatus == 3)
+			{
+				t += Time.unscaledDeltaTime;
+				cam.transform.position = Vector3.Lerp(savedPos, lawnPos, Mathf.SmoothStep(0f, 1f, t / 0.35f));
+				yield return null;
+			}
+			if (GameAPP.theGameStatus == 3) cam.transform.position = lawnPos;
+		}
+
 		yield return new WaitForSecondsRealtime(2f);
+
+		if (cam != null && GameAPP.theGameStatus == 3 && Vector3.Distance(cam.transform.position, savedPos) > 0.05f)
+		{
+			float t = 0f;
+			Vector3 from = cam.transform.position;
+			while (t < 0.35f && GameAPP.theGameStatus == 3)
+			{
+				t += Time.unscaledDeltaTime;
+				cam.transform.position = Vector3.Lerp(from, savedPos, Mathf.SmoothStep(0f, 1f, t / 0.35f));
+				yield return null;
+			}
+			if (GameAPP.theGameStatus == 3) cam.transform.position = savedPos;
+		}
+
 		if (GameAPP.theGameStatus == 3) Bottom.SetActive(true);
+		previewingLawn = false;
 	}
 
 	private static void HideToolHotkeyLabels(params GameObject[] banks)
