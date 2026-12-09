@@ -184,14 +184,23 @@ jobs:
         run: |
           IPA="XcodeExport/PvZ-Fusion-4.2-EN-unsigned.ipa"
           SHORT_SHA="${GITHUB_SHA:0:7}"
-          NOTES="Latest iOS unsigned IPA build of PvZ Fusion 4.2 English (commit \`${SHORT_SHA}\`). Sideload with Sideloadly, AltStore, or SideStore."
+          CHANGES=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$GITHUB_SHA&per_page=10" \
+            --jq '.[] | "- " + (.commit.message | split("\n")[0]) + " (`" + .sha[0:7] + "`)"')
+          cat > release_notes.md <<EOF
+          ## PvZ Fusion 4.2 English — iOS Unsigned IPA (\`${SHORT_SHA}\`)
+
+          Sideload with **Sideloadly**, **AltStore**, or **SideStore** (no JIT required).
+
+          ### Recent Patches & Changes
+          ${CHANGES}
+          EOF
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$IPA" --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit "$RELEASE_TAG" --latest --notes "$NOTES" --repo "$GITHUB_REPOSITORY"
+            gh release edit "$RELEASE_TAG" --latest --notes-file release_notes.md --repo "$GITHUB_REPOSITORY"
           else
             gh release create "$RELEASE_TAG" "$IPA" \
               --repo "$GITHUB_REPOSITORY" \
               --title "PvZ Fusion 4.2 English (iOS Unsigned IPA)" \
-              --notes "$NOTES" \
+              --notes-file release_notes.md \
               --latest
           fi
