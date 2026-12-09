@@ -1,4 +1,7 @@
-name: Build PvZ Fusion 4.2 EN (iOS .ipa)
+﻿name: Build PvZ Fusion 4.2 EN (iOS .ipa)
+
+permissions:
+  contents: write
 
 on:
   workflow_dispatch:
@@ -7,6 +10,15 @@ on:
         description: "iOS Bundle Identifier (no spaces, e.g. com.yourname.pvzfusion)"
         required: false
         default: "com.pvzfusion.en.ios"
+      publish_release:
+        description: "Automatically update the main GitHub Release with this .ipa"
+        type: boolean
+        required: false
+        default: true
+      release_tag:
+        description: "GitHub Release tag to update/create"
+        required: false
+        default: "v4.2-en"
 
 jobs:
   export-xcode:
@@ -163,3 +175,23 @@ jobs:
           name: PvZ-Fusion-4.2-EN-unsigned-ipa
           path: XcodeExport/PvZ-Fusion-4.2-EN-unsigned.ipa
           retention-days: 14
+
+      - name: Publish unsigned .ipa to main GitHub Release
+        if: ${{ inputs.publish_release != false }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'v4.2-en' }}
+        run: |
+          IPA="XcodeExport/PvZ-Fusion-4.2-EN-unsigned.ipa"
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          NOTES="Latest iOS unsigned IPA build of PvZ Fusion 4.2 English (commit \`${SHORT_SHA}\`). Sideload with Sideloadly, AltStore, or SideStore."
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$IPA" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$RELEASE_TAG" --latest --notes "$NOTES" --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$RELEASE_TAG" "$IPA" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "PvZ Fusion 4.2 English (iOS Unsigned IPA)" \
+              --notes "$NOTES" \
+              --latest
+          fi
