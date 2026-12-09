@@ -52,6 +52,7 @@ public class GameConfig : ISerializationCallbackReceiver
     public int difficulty;
     public float gameSpeed;
     public float cameraSize;
+    public float hudScale;
     public float canvasMatch;
     public float snapassqutch;
     public float gameMusicVolume;

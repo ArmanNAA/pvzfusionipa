@@ -25,10 +25,9 @@ public class OptionBtn : UIBtn, IPointerClickHandler, IPointerUpHandler
         base.Awake();
         if (optionType == 0 && Application.isMobilePlatform)
         {
-            gameObject.SetActive(false);
-            return;
+            ConfigureMobileHudScaleButton();
         }
-        if (optionType > 4)
+        else if (optionType > 4)
         {
             gameObject.SetActive(false);
             return;
@@ -97,7 +96,7 @@ public class OptionBtn : UIBtn, IPointerClickHandler, IPointerUpHandler
             case 0:
                 if (Application.isMobilePlatform)
                 {
-                    InGameText.Instance?.ShowText("移动端已自动适配屏幕", 2f, -400f);
+                    AdjustHudScale();
                 }
                 else
                 {
@@ -137,6 +136,28 @@ public class OptionBtn : UIBtn, IPointerClickHandler, IPointerUpHandler
         resetTime = 0f;
         SetConfirmHintActive(false);
         confirmedAction?.Invoke();
+    }
+
+    private void ConfigureMobileHudScaleButton()
+    {
+        float scale = InGameUIMgr.EffectiveHudScale;
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            var child = transform.GetChild(i);
+            if (!child.TryGetComponent<TextMeshProUGUI>(out var label)) continue;
+            label.text = i == 0 ? $"{Mathf.RoundToInt(scale * 100f)}%" : "GUI Size";
+        }
+    }
+
+    private void AdjustHudScale()
+    {
+        float current = InGameUIMgr.EffectiveHudScale;
+        float next = current < 0.92f ? 1.0f : (current < 1.07f ? 1.15f : (current < 1.22f ? 1.30f : 0.85f));
+        if (GameAPP.config != null) GameAPP.config.hudScale = next;
+        int pct = Mathf.RoundToInt(next * 100f);
+        SetChildZeroText($"{pct}%");
+        InGameUIMgr.Instance?.RefreshLayoutImmediate();
+        ShowSaveResult(SaveInfo.Instance?.TrySavePlayerData() == true, $"GUI Size: {pct}%");
     }
 
     private void AdjustCameraSize()
