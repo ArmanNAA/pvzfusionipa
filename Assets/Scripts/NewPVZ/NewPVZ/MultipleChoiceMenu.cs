@@ -50,7 +50,7 @@ namespace NewPVZ
             int optionCount = reward != null && reward.Options != null ? reward.Options.Count : 0;
 
             if (heading != null)
-                heading.text = string.Format("解锁{0}项你喜欢的植物", pickCount);
+                heading.text = string.Format("Choose {0} Plants to Unlock", pickCount);
 
             if (content != null)
             {
@@ -99,8 +99,17 @@ namespace NewPVZ
             if (parentRect == null) return;
             float available = parentRect.rect.width;
             if (available <= 0f) return;
-            float scale = Mathf.Min(1f, available / designWidth);
+            float scale = Mathf.Min(1f, (available - 48f) / designWidth);
+            content.anchorMin = new Vector2(0.5f, 0.5f);
+            content.anchorMax = new Vector2(0.5f, 0.5f);
+            content.pivot = new Vector2(0.5f, 0.5f);
+            content.anchoredPosition = Vector2.zero;
             content.localScale = new Vector3(scale, scale, 1f);
+            HorizontalLayoutGroup layout = content.GetComponent<HorizontalLayoutGroup>();
+            if (layout != null)
+            {
+                layout.childAlignment = TextAnchor.MiddleCenter;
+            }
         }
 
         private void Select(PlantType result, MultipleChoiceOption option)
@@ -137,7 +146,7 @@ namespace NewPVZ
             int need = reward != null ? reward.PickCount : 1;
             int cur = selected.Count;
             if (confirmText != null)
-                confirmText.text = string.Format("确认 {0}/{1}", cur, need);
+                confirmText.text = string.Format("Confirm {0}/{1}", cur, need);
             if (confirmButton != null)
                 confirmButton.enabled = cur == need;
         }

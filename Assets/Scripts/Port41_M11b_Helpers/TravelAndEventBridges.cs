@@ -93,7 +93,7 @@ public class PlantDataManager
     // Unlock rules of the PC game (Lawnf.CheckIfPlantUnlock in PvZ Fusion 3.9, read from its compiled
     // code). 0 = unlocked, 1 = locked until the listed level is cleared, 2 = no rule (always available
     // in the seed picker; the Almanac then needs the plant to have been met on the lawn).
-    private static readonly HashSet<int> pcAlwaysUnlocked = new HashSet<int> { 0, 1, 33, 36, 37, 38, 39, 40, 233, 1247 };
+    private static readonly HashSet<int> pcAlwaysUnlocked = new HashSet<int> { 0, 1 };
     private static readonly Dictionary<int, int> pcAdventureRule = new Dictionary<int, int>
     {
         { 2, 1 }, { 3, 2 }, { 4, 4 }, { 5, 5 }, { 6, 9 }, { 7, 10 }, { 8, 11 }, { 9, 13 }, { 10, 14 },
@@ -147,6 +147,8 @@ public class PlantDataManager
             PlantType.Bamboo => 5,
             PlantType.Thorns => 6,
             PlantType.TumbleSnow => 9,
+            PlantType.SnowPresent => 1,
+            PlantType.SpruceBallista => 7,
             _ => 0
         };
         if (snowStage > 0) return GameLevel.SnowAdvantureLevelData.ArrivedStage > snowStage;

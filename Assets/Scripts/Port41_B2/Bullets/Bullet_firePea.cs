@@ -29,5 +29,11 @@ public class Bullet_firePea : Bullet
         base.Awake();
         if (transform.childCount > 0) tail = transform.GetChild(0);
         body = GetComponent<Rigidbody2D>();
+        if (GetComponent<Collider2D>() == null)
+        {
+            var col = gameObject.AddComponent<BoxCollider2D>();
+            col.isTrigger = true;
+            col.size = new Vector2(0.4f, 0.4f);
+        }
     }
 }

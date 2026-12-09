@@ -73,10 +73,41 @@ public class AlmanacPlantWindow : MonoBehaviour
     }
     public void InitWindow(PlantType thePlantType)
     {
+        EnsureBindings();
         currentPlantType = thePlantType;
         SkinSetting(thePlantType);
         UpdateText(thePlantType);
         SetPlant(thePlantType);
+    }
+
+    private void EnsureBindings()
+    {
+        if (showedPlantAxis == null)
+            showedPlantAxis = FindChildByName(transform, "Axis");
+        if (background == null)
+        {
+            var bg = FindChildByName(transform, "Background");
+            if (bg != null) background = bg.GetComponent<Image>();
+        }
+        if (showedPlantIntroduce == null)
+        {
+            var intro = FindChildByName(transform, "Introduce");
+            if (intro != null)
+                showedPlantIntroduce = intro.GetComponent<TextMeshProUGUI>() ?? intro.GetComponentInChildren<TextMeshProUGUI>(true);
+        }
+    }
+
+    private static Transform FindChildByName(Transform root, string targetName)
+    {
+        if (root == null) return null;
+        for (int i = 0; i < root.childCount; i++)
+        {
+            var child = root.GetChild(i);
+            if (string.Equals(child.name, targetName, StringComparison.OrdinalIgnoreCase)) return child;
+            var nested = FindChildByName(child, targetName);
+            if (nested != null) return nested;
+        }
+        return null;
     }
     public void LeftSkin() => ChangeSkin(-1);
     public void RightSkin() => ChangeSkin(1);
@@ -139,10 +170,30 @@ public class AlmanacPlantWindow : MonoBehaviour
     {
         int id = (int)thePlantType;
         string title = $"{AlmanacMgr.GetLatestPlantName(id)} ({id})";
+        bool hasNameLabel = false;
         if (showedPlantName != null)
-            foreach (var label in showedPlantName) if (label != null) label.text = title;
+        {
+            foreach (var label in showedPlantName)
+            {
+                if (label != null)
+                {
+                    label.text = title;
+                    hasNameLabel = true;
+                }
+            }
+        }
         if (showedPlantIntroduce != null)
-            showedPlantIntroduce.text = AlmanacMgr.TryGetLatestPlantInfo(id, out var entry) ? AlmanacMgr.GetLatestDisplayDescription(entry) : string.Empty;
+        {
+            string body = AlmanacMgr.TryGetLatestPlantInfo(id, out var entry) ? AlmanacMgr.GetLatestDisplayDescription(entry) : string.Empty;
+            showedPlantIntroduce.text = hasNameLabel ? body : $"<b>{title}</b>\n\n{body}";
+            showedPlantIntroduce.enableWordWrapping = true;
+            if (!hasNameLabel)
+            {
+                showedPlantIntroduce.enableAutoSizing = true;
+                showedPlantIntroduce.fontSizeMin = 14f;
+                showedPlantIntroduce.fontSizeMax = 28f;
+            }
+        }
         if (plantTextScrollbar != null) plantTextScrollbar.value = 1;
     }
 }

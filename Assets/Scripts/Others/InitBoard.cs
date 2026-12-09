@@ -142,10 +142,10 @@ public partial class InitBoard : MonoBehaviour
 			hud.Bottom.SetActive(true);
 		}
 		Camera camera = Camera.main;
-		// Pan right to x=5 so the preview zombies spawned at x=9.5..12.5 are visible during seed selection.
+		// Pan right to x=4.6 so the preview zombies spawned at x=9.2..11.4 stay cleanly inside the viewport.
 		Vector3 endPos = BoardViewportController.TryGetBattleCameraPosition(camera, out var frame)
-			? new Vector3(Mathf.Max(5f, frame.x + 4f), frame.y, camera.transform.position.z)
-			: new Vector3(5f, camera.transform.position.y, camera.transform.position.z);
+			? new Vector3(Mathf.Max(4.6f, frame.x + 3.6f), frame.y, camera.transform.position.z)
+			: new Vector3(4.6f, camera.transform.position.y, camera.transform.position.z);
 		float speed = 5f;
 		StartCoroutine(MoveObject(endPos, speed, "right", Camera.main.gameObject));
 	}
@@ -419,7 +419,8 @@ public partial class InitBoard : MonoBehaviour
 	private void InitZombieFromList()
 	{
 		var ids = InitZombieList.zombieTypeList.Where(id => id >= 0).ToArray();
-		var positions = RandomVectorGenerator.GenerateRandomVectors(ids.Length, 9.5f, 12.5f, -5f, 1f);
+		// Keep preview zombies inside the visible right-hand staging area at closer battle ortho sizes.
+		var positions = RandomVectorGenerator.GenerateRandomVectors(ids.Length, 9.2f, 11.4f, -3.4f, 1.0f);
 		var lineup = new List<GameObject>(ids.Length);
 		for (int i = 0; i < ids.Length; i++)
 		{

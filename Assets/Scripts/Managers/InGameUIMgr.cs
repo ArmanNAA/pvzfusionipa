@@ -372,8 +372,8 @@ public class InGameUIMgr : MonoBehaviour
 		float minTouchPx = UISafeAreaAdapter.TouchTargetPixels(Screen.dpi);
 		const float toolWidth = 83f;
 		const float toolGap = 10f;
-		const float toolOffset = 22f;
-		const float maxToolScale = 1.30f;
+		const float toolOffset = 18f;
+		const float maxToolScale = 1.40f;
 		float rowEnd = rect.rect.width - 286f;
 		// Reserve the top strip immediately left of the pause and slow buttons.
 		var switches = new[] { authoredHud.ChangeGlove,
@@ -397,18 +397,23 @@ public class InGameUIMgr : MonoBehaviour
 		float toolsWidth = activeToolCount > 0 ? (activeToolCount - 1) * maxToolStride + maxToolWidth : 0f;
 		float minBankScale = switchCount == 0 ? 0.5f : Mathf.Clamp((rowEnd - toolOffset) / bankWidth, 0.1f, 0.5f);
 		float bankScale = Mathf.Clamp((rowEnd - toolOffset - toolsWidth) / bankWidth, minBankScale, 1.45f);
-		const float bankInset = 10f;
+		const float bankInset = 6f;
 		if (IOSDisplayAdapter.UsesLetterbox && BoardViewportController.UsesStandardBattleFrame(Board.Instance))
 		{
+			float ortho = IOSDisplayAdapter.EffectiveBattleOrthoSize;
 			float grassTop = Board.Instance.SceneLayout?.IsRoof == true
 				? GameLevel.Scene.BoardSceneLayout.RoofTop : GameLevel.Scene.BoardSceneLayout.StandardGrassTop;
-			float clearance = rect.rect.height * (IOSDisplayAdapter.BattleOrthoSize - grassTop)
-				/ (2f * IOSDisplayAdapter.BattleOrthoSize) - bankInset - 6f;
+			float clearance = rect.rect.height * (ortho - grassTop)
+				/ (2f * ortho) - bankInset - 4f;
 			float bankHeight = (SeedBank?.transform as RectTransform)?.rect.height ?? 0f;
 			float conveyorHeight = (authoredHud.ConveyorBelt?.transform as RectTransform)?.rect.height ?? 0f;
 			float topHudHeight = Mathf.Max(bankHeight, conveyorHeight);
 			if (topHudHeight > 0f)
-				bankScale = Mathf.Min(bankScale, Mathf.Max(0.1f, clearance / topHudHeight));
+			{
+				// Keep the mobile SeedBank + tools comfortably tappable even at closer camera zoom.
+				float minComfortableScale = 1.05f;
+				bankScale = Mathf.Min(bankScale, Mathf.Max(minComfortableScale, clearance / topHudHeight));
+			}
 		}
 		InGameHudControls.Pin(SeedBank, transform, topLeft, new Vector2(8, -bankInset), bankScale);
 		InGameHudControls.Pin(authoredHud.ConveyorBelt, transform, topLeft, new Vector2(8, -bankInset), bankScale);
@@ -421,7 +426,7 @@ public class InGameUIMgr : MonoBehaviour
 
 		// Pack active 4.1 battle tools (铲子 / 手套 / 锤子 / 小推车) cleanly beside SeedBank / ConveyorBelt.
 		float toolStartX = toolOffset + bankWidth * bankScale;
-		float toolScale = Mathf.Clamp(bankScale * 1.02f, 0.85f, maxToolScale);
+		float toolScale = Mathf.Clamp(bankScale * 1.12f, 1.0f, maxToolScale);
 		float toolStride = Mathf.Max(toolWidth * toolScale + toolGap, (minTouchPx + 4f) / canvasScale);
 		float lastToolWidth = Mathf.Max(toolWidth * toolScale, minTouchPx / canvasScale);
 		float toolY = -bankInset;
